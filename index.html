@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf7f0">
+  <meta name="description" content="Write sharper prompts, challenge other players, and climb the Prompt King leaderboard. Your next duel starts here.">
+  <title>Prompt King — Words win duels</title>
+  <link rel="preload" as="image" href="assets/images/hero_bg.jpg">
+  <link rel="stylesheet" href="css/styles.css?v=mobile-hero-fullbleed">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="Prompt King home">
+        <img class="brand-mark" src="assets/icons/PromptKingLogo_1.svg" alt="" width="24" height="36">
+        <span>prompt king</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link is-active" href="#home" aria-current="page"><span aria-hidden="true">↗</span> Play</a>
+        <a class="nav-link" href="#tournaments"><span class="tiny-icon tiny-icon--trophy" aria-hidden="true"></span> Tournaments</a>
+        <a class="nav-link" href="#leaderboard"><span class="tiny-icon tiny-icon--star" aria-hidden="true"></span> Leaderboard</a>
+        <a class="nav-link" href="#profile"><span class="tiny-icon tiny-icon--player" aria-hidden="true"></span> Profile</a>
+      </nav>
+
+      <a class="button button-primary header-cta" href="#join">Play for free <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-content container">
+        <div class="hero-copy">
+          <h1 id="hero-title">Good prompts<br><span>win duels.</span></h1>
+          <p class="hero-description">Turn good prompts into great results. Challenge other players, sharpen your instincts, and earn your place at the top.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#tournaments">Find your next duel <span aria-hidden="true">↗</span></a>
+            <a class="button button-quiet" href="#how-to-play">How it works <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="hero-art-frame">
+        <img class="hero-art" src="assets/images/hero_bg.jpg" alt="Two cowboy players face off in a desert arena with keyboards and cacti." width="2736" height="1536" fetchpriority="high">
+      </div>
+    </section>
+
+    <section class="section container" id="tournaments" aria-labelledby="tournaments-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">01 / Step into the arena</p>
+          <h2 id="tournaments-title">Pick your next duel.</h2>
+          <p class="section-intro">Short rounds, clever prompts, and a fresh shot at the crown.</p>
+        </div>
+        <label class="search-box">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <span class="visually-hidden">Search tournaments</span>
+          <input id="tournament-search" type="search" placeholder="Search duels" autocomplete="off">
+          <kbd>Ctrl / ⌘ K</kbd>
+        </label>
+      </div>
+
+      <div class="tournament-grid" id="tournament-list">
+        <article class="tournament-card tournament-card-featured" data-search="weekend css duel upcoming design creative">
+          <div class="card-topline"><span class="status-pill status-upcoming"><span class="status-dot"></span> Registration soon</span><span class="card-number">DUEL / 001</span></div>
+          <h3>Weekend CSS Duel</h3>
+          <p class="card-copy">A fresh bracket. A new shot at the crown. Craft a prompt that turns a blank canvas into something brilliant.</p>
+          <div class="event-details">
+            <span><span aria-hidden="true">◷</span> <time datetime="2026-12-05T18:00:00Z">Sat, Dec 5 · 18:00 UTC</time></span>
+            <span><span aria-hidden="true">♧</span> 32-player bracket</span>
+          </div>
+          <div class="card-bottom"><span class="entry-note"><span class="tiny-icon tiny-icon--trophy" aria-hidden="true"></span> 3 duels to unlock</span><a class="button button-secondary" href="#join">View event <span aria-hidden="true">↗</span></a></div>
+        </article>
+
+        <article class="tournament-card" data-search="prompt sprint quick writing practice casual">
+          <div class="card-topline"><span class="status-pill status-live"><span class="status-dot"></span> Open challenge</span><span class="card-number">DUEL / 002</span></div>
+          <div class="card-emblem"><span class="tiny-icon tiny-icon--star" aria-hidden="true"></span></div>
+          <h3>Prompt Sprint</h3>
+          <p class="card-copy">One idea. One minute. Find the clearest way to say more with less.</p>
+          <div class="event-details"><span><span aria-hidden="true">◷</span> 5 min rounds</span><span><span aria-hidden="true">♧</span> Play anytime</span></div>
+          <div class="card-bottom"><span class="entry-note">All levels welcome</span><a class="text-link" href="#how-to-play">How to play <span aria-hidden="true">↗</span></a></div>
+        </article>
+
+        <article class="tournament-card" data-search="crown rush leaderboard ranking weekly">
+          <div class="card-topline"><span class="status-pill status-weekly"><span class="tiny-icon tiny-icon--crown" aria-hidden="true"></span> Weekly</span><span class="card-number">DUEL / 003</span></div>
+          <div class="card-emblem emblem-rust"><span class="tiny-icon tiny-icon--trophy" aria-hidden="true"></span></div>
+          <h3>Crown Rush</h3>
+          <p class="card-copy">A weekly ladder for players ready to test their skills against the community.</p>
+          <div class="event-details"><span><span aria-hidden="true">◷</span> Resets every Monday</span><span><span aria-hidden="true">♧</span> Open entry</span></div>
+          <div class="card-bottom"><span class="entry-note">Climb the rankings</span><a class="text-link" href="#leaderboard">See leaderboard <span aria-hidden="true">↗</span></a></div>
+        </article>
+      </div>
+      <p class="empty-state" id="empty-state" hidden>No duels match that search. Try a different word.</p>
+      <p class="visually-hidden" id="search-results-status" role="status" aria-live="polite" aria-atomic="true"></p>
+    </section>
+
+    <section class="how-section" id="how-to-play" aria-labelledby="how-title">
+      <div class="container how-inner">
+        <div class="how-intro"><p class="eyebrow">02 / A little strategy goes a long way</p><h2 id="how-title">Clear tools.<br><span>Sharp focus.</span></h2><p>Every round is a chance to think, write, and improve. Start simple, learn from each duel, and let your prompts do the talking.</p><a class="text-link" href="#join">Ready to play? <span aria-hidden="true">↗</span></a></div>
+        <div class="steps-list">
+          <article class="step-card">
+            <span class="step-icon"><span class="tiny-icon tiny-icon--trophy" aria-hidden="true"></span></span>
+            <div>
+              <span class="step-count">01 / Choose a challenge</span>
+              <h3>Find your kind of duel.</h3>
+              <p>Pick a quick practice round or join a tournament bracket.</p>
+            </div>
+            <span class="step-arrow" aria-hidden="true">↗</span>
+          </article>
+          <article class="step-card">
+            <span class="step-icon step-icon-warm"><span class="tiny-icon tiny-icon--stopwatch" aria-hidden="true"></span></span>
+            <div>
+              <span class="step-count">02 / Make your move</span>
+              <h3>Write with intention.</h3>
+              <p>Shape a clear prompt and see how your ideas take form.</p>
+            </div>
+            <span class="step-arrow" aria-hidden="true">↗</span>
+          </article>
+          <article class="step-card">
+            <span class="step-icon step-icon-gold"><span class="tiny-icon tiny-icon--pie" aria-hidden="true"></span></span>
+            <div>
+              <span class="step-count">03 / Grow your game</span>
+              <h3>Learn. Refine. Rise.</h3>
+              <p>Review each result, build your streak, and climb the board.</p>
+            </div>
+            <span class="step-arrow" aria-hidden="true">↗</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="community-section container" id="leaderboard" aria-labelledby="leaderboard-title">
+      <div class="community-copy"><p class="eyebrow">03 / Good prompts travel</p><h2 id="leaderboard-title">Your next great idea<br>could be a win away.</h2><p>Join a community that gets better one duel at a time. Save your progress and see how far your prompts can take you.</p><a class="button button-primary" href="#join">Join the frontier <span aria-hidden="true">↗</span></a></div>
+      <div class="leaderboard-card">
+        <div class="leaderboard-heading">
+          <span class="tiny-icon tiny-icon--crown" aria-hidden="true"></span>
+          <div>
+            <p class="eyebrow">Example rankings</p>
+            <h3>Leaderboard</h3>
+          </div>
+          <span class="leaderboard-live">Sample</span>
+        </div>
+        <ol class="leader-list" aria-label="Sample leaderboard rankings">
+          <li><span class="rank">01</span><span class="rank-avatar avatar-green" aria-hidden="true">M</span><span class="rank-name">MossyMinds</span><span class="rank-score">2,480 <small>pts</small></span></li>
+          <li><span class="rank">02</span><span class="rank-avatar avatar-rust" aria-hidden="true">S</span><span class="rank-name">SageSyntax</span><span class="rank-score">2,260 <small>pts</small></span></li>
+          <li><span class="rank">03</span><span class="rank-avatar avatar-gold" aria-hidden="true">D</span><span class="rank-name">DesertDraft</span><span class="rank-score">2,105 <small>pts</small></span></li>
+        </ol>
+        <a class="leaderboard-link" href="#join">Create a profile to join <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="join-section" id="join" aria-labelledby="join-title">
+      <div class="container join-inner">
+        <div class="join-copy" id="profile"><p class="eyebrow">04 / Your story starts here</p><h2 id="join-title">Make room<br>for a new record.</h2><p>Create a free player profile to save your progress and enter the next bracket.</p><div class="join-perks"><span><span class="tiny-icon tiny-icon--crown" aria-hidden="true"></span> Track your wins</span><span><span class="tiny-icon tiny-icon--star" aria-hidden="true"></span> Find your next duel</span></div></div>
+        <form class="join-form" id="signup-form" aria-labelledby="join-form-title">
+          <h3 id="join-form-title">Join the frontier</h3><p class="form-intro">Your first move is just a few details away.</p>
+          <label class="field-label" for="username">Username</label>
+          <input class="text-field" id="username" name="username" type="text" placeholder="desert.rookie" minlength="3" maxlength="20" pattern="[A-Za-z0-9.]+" autocomplete="username" required aria-describedby="username-hint">
+          <small class="field-hint" id="username-hint">3–20 letters, numbers, or dots.</small>
+          <label class="field-label" for="email">Email address</label>
+          <input class="text-field" id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+          <label class="check-row"><input type="checkbox" name="demo-acknowledgement" required><span>I understand this is a demo: no account is created and this form is not sent to a server.</span></label>
+          <button class="button button-primary submit-button" type="submit">Create free profile <span aria-hidden="true">↗</span></button>
+          <p class="form-note" id="form-message" aria-live="polite">No payment required. Your progress stays yours.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div class="footer-brand"><a class="brand" href="#home"><img class="brand-mark" src="assets/icons/PromptKingLogo_1.svg" alt="" width="24" height="36"><span>prompt king</span></a><p>Think clearly. Prompt boldly.</p><small>© 2026 Prompt King</small></div>
+      <nav class="footer-column" aria-label="Explore"><h2>Explore</h2><a href="#how-to-play">How to play</a><a href="#tournaments">Tournaments</a><a href="#leaderboard">Leaderboard</a></nav>
+      <section class="footer-column" aria-labelledby="footer-information-title"><h2 id="footer-information-title">Information</h2><p>Duels and scores are examples; this demo has no live competitions.</p><p>The demo does not create accounts or send this form to a server.</p><p>Support contact details are not available yet.</p></section>
+      <a class="back-top" href="#home" aria-label="Back to top">↑</a>
+    </div>
+    <div class="container footer-bottom"><span>Built for the next duel.</span><span>Prompt King / 2026</span></div>
+  </footer>
+
+  <script>
+    const searchInput = document.querySelector('#tournament-search');
+    const cards = [...document.querySelectorAll('.tournament-card')];
+    const emptyState = document.querySelector('#empty-state');
+    const resultsStatus = document.querySelector('#search-results-status');
+    let resultsAnnouncementTimer;
+
+    function filterTournaments() {
+      const query = searchInput.value.trim().toLowerCase();
+      let visibleCount = 0;
+      cards.forEach((card) => {
+        const matches = `${card.dataset.search} ${card.textContent}`.toLowerCase().includes(query);
+        card.hidden = !matches;
+        if (matches) visibleCount += 1;
+      });
+      emptyState.hidden = visibleCount !== 0;
+      window.clearTimeout(resultsAnnouncementTimer);
+      resultsAnnouncementTimer = window.setTimeout(() => {
+        resultsStatus.textContent = query
+          ? (visibleCount === 0 ? 'No duels found.' : `${visibleCount} ${visibleCount === 1 ? 'duel' : 'duels'} found.`)
+          : `Showing all ${visibleCount} duels.`;
+      }, 250);
+    }
+
+    searchInput.addEventListener('input', filterTournaments);
+    document.addEventListener('keydown', (event) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        searchInput.focus();
+      }
+      if (event.key === 'Escape' && document.activeElement === searchInput) {
+        searchInput.value = '';
+        filterTournaments();
+        searchInput.blur();
+      }
+    });
+
+    document.querySelector('#signup-form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      document.querySelector('#form-message').textContent = 'Demo only: profile creation is not connected yet.';
+      document.querySelector('#form-message').classList.add('form-success');
+    });
+  </script>
+</body>
+</html>
