@@ -189,6 +189,25 @@
   background-position: -77px 0;
 }
 
+/* Fade the mobile image in from the canvas color at its top edge. */
+@media (max-width: 700px) {
+  main#home > section.hero > .hero-art-frame::before {
+    position: absolute;
+    z-index: 1;
+    inset: 0 0 auto;
+    height: 30%;
+    background: linear-gradient(
+      to bottom,
+      var(--color-canvas) 0%,
+      rgba(249, 246, 240, 0.72) 18%,
+      rgba(249, 246, 240, 0.28) 52%,
+      transparent 100%
+    );
+    content: "";
+    pointer-events: none;
+  }
+}
+
 /* Stack the tablet portrait hero like mobile while keeping its art full-bleed. */
 @media (orientation: portrait) and (min-width: 701px) and (max-width: 1100px) {
   main#home > section.hero {
