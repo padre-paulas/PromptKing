@@ -1,0 +1,8 @@
+# Dependencies
+node_modules/
+
+# Plugins
+plugins/
+
+# macOS
+.DS_Store
