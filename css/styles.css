@@ -189,8 +189,61 @@
   background-position: -77px 0;
 }
 
-/* Fade the mobile image in from the canvas color at its top edge. */
+.location-section {
+  box-sizing: border-box;
+  width: min(
+    var(--container-max-width),
+    calc(100% - var(--container-gutter) * 2)
+  );
+  margin-inline: auto;
+  padding-block: var(--space-section);
+}
+
+.location-inner {
+  display: grid;
+  gap: var(--space-content-gap);
+}
+
+.location-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--text-size-heading);
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  line-height: 1.14;
+}
+
+.location-map {
+  overflow: hidden;
+  margin: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-raised);
+}
+
+.location-map iframe {
+  display: block;
+  width: 100%;
+  height: clamp(280px, 40vw, 450px);
+  border: 0;
+}
+
 @media (max-width: 700px) {
+  .location-section {
+    width: min(100% - 34px, 540px);
+    padding-block: var(--space-component);
+  }
+
+  .location-map iframe {
+    height: clamp(280px, 75vw, 380px);
+  }
+
+  .location-title {
+    font-size: 26px;
+  }
+
+  /* Fade the mobile image in from the canvas color at its top edge. */
   main#home > section.hero > .hero-art-frame::before {
     position: absolute;
     z-index: 1;
@@ -205,6 +258,12 @@
     );
     content: "";
     pointer-events: none;
+  }
+}
+
+@media (max-width: 390px) {
+  .location-section {
+    width: calc(100% - 28px);
   }
 }
 
