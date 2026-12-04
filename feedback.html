@@ -33,6 +33,11 @@
         rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
       >
+      <style>
+        #feedback-form {
+          display: none !important;
+        }
+      </style>
     </noscript>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="css/styles.css?v=render-blocking-v1">
@@ -85,8 +90,12 @@
         <p
           class="[margin:8px_0_24px] [color:var(--color-text-secondary)] [font-size:var(--text-size-small)]"
         >
-          Share a question, idea, or note with the Prompt King team.
+          Share a question, idea, or note. Message delivery is not available yet, so your feedback will not be sent or stored.
         </p>
+
+        <noscript>
+          <p role="status">The feedback form needs JavaScript and is unavailable while JavaScript is disabled.</p>
+        </noscript>
 
         <form
           id="feedback-form"
@@ -99,25 +108,29 @@
               for="feedback-name"
               class="[display:block] [margin-bottom:6px] [font-size:var(--text-size-small)] [font-weight:700]"
             >
-              Name
+              Name <span aria-hidden="true" class="[font-weight:400] [color:var(--color-text-secondary)]">(required)</span>
             </label>
             <input
               id="feedback-name"
               name="name"
               type="text"
               autocomplete="name"
-              minlength="2"
               required
-              aria-describedby="feedback-name-error"
-              class="peer [box-sizing:border-box] [width:100%] [min-height:48px] [padding:0_var(--space-control-inset)] [border:1px_solid_var(--color-border-strong)] [border-radius:var(--radius-control)] [background:var(--color-surface)] [color:var(--color-text-primary)] [font:inherit] [font-size:var(--text-size-small)] [transition:border-color_var(--transition-fast),_box-shadow_var(--transition-fast)] hover:[border-color:var(--color-brand-primary)] focus-visible:[border-color:var(--color-brand-primary)] focus-visible:[outline:0] focus-visible:[box-shadow:var(--shadow-focus)] aria-[invalid=true]:[border-color:var(--color-brand-secondary)] aria-[invalid=true]:[box-shadow:0_0_0_2px_var(--color-brand-secondary-subtle)] aria-[invalid=false]:[border-color:var(--color-brand-primary)] aria-[invalid=false]:[box-shadow:var(--shadow-focus)]"
+              aria-required="true"
+              aria-describedby="feedback-name-hint feedback-name-error"
+              class="[box-sizing:border-box] [width:100%] [min-height:48px] [padding:0_var(--space-control-inset)] [border:1px_solid_var(--color-border-strong)] [border-radius:var(--radius-control)] [background:var(--color-surface)] [color:var(--color-text-primary)] [font:inherit] [font-size:var(--text-size-small)] [transition:border-color_var(--transition-fast),_box-shadow_var(--transition-fast)] hover:[border-color:var(--color-brand-primary)] focus-visible:[border-color:var(--color-brand-primary)] focus-visible:[outline:2px_solid_var(--color-brand-primary)] focus-visible:[outline-offset:2px] aria-[invalid=true]:[border-color:var(--color-brand-secondary)] aria-[invalid=true]:[box-shadow:0_0_0_2px_var(--color-brand-secondary-subtle)]"
             >
             <p
-              id="feedback-name-error"
-              class="[display:none] [margin:5px_0_0] [color:var(--color-brand-secondary-strong)] [font-size:var(--text-size-small)] peer-aria-[invalid=true]:[display:block]"
-              role="alert"
-              aria-live="polite"
+              id="feedback-name-hint"
+              class="[margin:4px_0_0] [color:var(--color-text-muted)] [font-size:var(--text-size-caption)]"
             >
-              Enter your name using at least two characters.
+              At least 2 characters.
+            </p>
+            <p
+              id="feedback-name-error"
+              class="[margin:5px_0_0] [color:var(--color-brand-secondary-strong)] [font-size:var(--text-size-small)]"
+              hidden
+            >
             </p>
           </div>
 
@@ -126,7 +139,7 @@
               for="feedback-email"
               class="[display:block] [margin-bottom:6px] [font-size:var(--text-size-small)] [font-weight:700]"
             >
-              Email
+              Email <span aria-hidden="true" class="[font-weight:400] [color:var(--color-text-secondary)]">(required)</span>
             </label>
             <input
               id="feedback-email"
@@ -134,16 +147,15 @@
               type="email"
               autocomplete="email"
               required
+              aria-required="true"
               aria-describedby="feedback-email-error"
-              class="peer [box-sizing:border-box] [width:100%] [min-height:48px] [padding:0_var(--space-control-inset)] [border:1px_solid_var(--color-border-strong)] [border-radius:var(--radius-control)] [background:var(--color-surface)] [color:var(--color-text-primary)] [font:inherit] [font-size:var(--text-size-small)] [transition:border-color_var(--transition-fast),_box-shadow_var(--transition-fast)] hover:[border-color:var(--color-brand-primary)] focus-visible:[border-color:var(--color-brand-primary)] focus-visible:[outline:0] focus-visible:[box-shadow:var(--shadow-focus)] aria-[invalid=true]:[border-color:var(--color-brand-secondary)] aria-[invalid=true]:[box-shadow:0_0_0_2px_var(--color-brand-secondary-subtle)] aria-[invalid=false]:[border-color:var(--color-brand-primary)] aria-[invalid=false]:[box-shadow:var(--shadow-focus)]"
+              class="[box-sizing:border-box] [width:100%] [min-height:48px] [padding:0_var(--space-control-inset)] [border:1px_solid_var(--color-border-strong)] [border-radius:var(--radius-control)] [background:var(--color-surface)] [color:var(--color-text-primary)] [font:inherit] [font-size:var(--text-size-small)] [transition:border-color_var(--transition-fast),_box-shadow_var(--transition-fast)] hover:[border-color:var(--color-brand-primary)] focus-visible:[border-color:var(--color-brand-primary)] focus-visible:[outline:2px_solid_var(--color-brand-primary)] focus-visible:[outline-offset:2px] aria-[invalid=true]:[border-color:var(--color-brand-secondary)] aria-[invalid=true]:[box-shadow:0_0_0_2px_var(--color-brand-secondary-subtle)]"
             >
             <p
               id="feedback-email-error"
-              class="[display:none] [margin:5px_0_0] [color:var(--color-brand-secondary-strong)] [font-size:var(--text-size-small)] peer-aria-[invalid=true]:[display:block]"
-              role="alert"
-              aria-live="polite"
+              class="[margin:5px_0_0] [color:var(--color-brand-secondary-strong)] [font-size:var(--text-size-small)]"
+              hidden
             >
-              Enter a valid email address.
             </p>
           </div>
 
@@ -158,17 +170,22 @@
               id="feedback-phone"
               name="phone"
               type="tel"
+              inputmode="tel"
               autocomplete="tel"
-              aria-describedby="feedback-phone-error"
-              class="peer [box-sizing:border-box] [width:100%] [min-height:48px] [padding:0_var(--space-control-inset)] [border:1px_solid_var(--color-border-strong)] [border-radius:var(--radius-control)] [background:var(--color-surface)] [color:var(--color-text-primary)] [font:inherit] [font-size:var(--text-size-small)] [transition:border-color_var(--transition-fast),_box-shadow_var(--transition-fast)] hover:[border-color:var(--color-brand-primary)] focus-visible:[border-color:var(--color-brand-primary)] focus-visible:[outline:0] focus-visible:[box-shadow:var(--shadow-focus)] aria-[invalid=true]:[border-color:var(--color-brand-secondary)] aria-[invalid=true]:[box-shadow:0_0_0_2px_var(--color-brand-secondary-subtle)] aria-[invalid=false]:[border-color:var(--color-brand-primary)] aria-[invalid=false]:[box-shadow:var(--shadow-focus)]"
+              aria-describedby="feedback-phone-hint feedback-phone-error"
+              class="[box-sizing:border-box] [width:100%] [min-height:48px] [padding:0_var(--space-control-inset)] [border:1px_solid_var(--color-border-strong)] [border-radius:var(--radius-control)] [background:var(--color-surface)] [color:var(--color-text-primary)] [font:inherit] [font-size:var(--text-size-small)] [transition:border-color_var(--transition-fast),_box-shadow_var(--transition-fast)] hover:[border-color:var(--color-brand-primary)] focus-visible:[border-color:var(--color-brand-primary)] focus-visible:[outline:2px_solid_var(--color-brand-primary)] focus-visible:[outline-offset:2px] aria-[invalid=true]:[border-color:var(--color-brand-secondary)] aria-[invalid=true]:[box-shadow:0_0_0_2px_var(--color-brand-secondary-subtle)]"
             >
             <p
-              id="feedback-phone-error"
-              class="[display:none] [margin:5px_0_0] [color:var(--color-brand-secondary-strong)] [font-size:var(--text-size-small)] peer-aria-[invalid=true]:[display:block]"
-              role="alert"
-              aria-live="polite"
+              id="feedback-phone-hint"
+              class="[margin:4px_0_0] [color:var(--color-text-muted)] [font-size:var(--text-size-caption)]"
             >
-              Enter a phone number in international format, such as +1234567890.
+              Use + followed by 7–15 digits, with no spaces or punctuation.
+            </p>
+            <p
+              id="feedback-phone-error"
+              class="[margin:5px_0_0] [color:var(--color-brand-secondary-strong)] [font-size:var(--text-size-small)]"
+              hidden
+            >
             </p>
           </div>
 
@@ -177,25 +194,28 @@
               for="feedback-message"
               class="[display:block] [margin-bottom:6px] [font-size:var(--text-size-small)] [font-weight:700]"
             >
-              Message
+              Message <span aria-hidden="true" class="[font-weight:400] [color:var(--color-text-secondary)]">(required)</span>
             </label>
             <textarea
               id="feedback-message"
               name="message"
               rows="5"
-              minlength="10"
-              maxlength="2000"
               required
-              aria-describedby="feedback-message-error"
-              class="peer [box-sizing:border-box] [width:100%] [min-height:128px] [resize:vertical] [padding:var(--space-control-inset)] [border:1px_solid_var(--color-border-strong)] [border-radius:var(--radius-control)] [background:var(--color-surface)] [color:var(--color-text-primary)] [font:inherit] [font-size:var(--text-size-small)] [transition:border-color_var(--transition-fast),_box-shadow_var(--transition-fast)] hover:[border-color:var(--color-brand-primary)] focus-visible:[border-color:var(--color-brand-primary)] focus-visible:[outline:0] focus-visible:[box-shadow:var(--shadow-focus)] aria-[invalid=true]:[border-color:var(--color-brand-secondary)] aria-[invalid=true]:[box-shadow:0_0_0_2px_var(--color-brand-secondary-subtle)] aria-[invalid=false]:[border-color:var(--color-brand-primary)] aria-[invalid=false]:[box-shadow:var(--shadow-focus)]"
+              aria-required="true"
+              aria-describedby="feedback-message-hint feedback-message-error"
+              class="[box-sizing:border-box] [width:100%] [min-height:128px] [resize:vertical] [padding:var(--space-control-inset)] [border:1px_solid_var(--color-border-strong)] [border-radius:var(--radius-control)] [background:var(--color-surface)] [color:var(--color-text-primary)] [font:inherit] [font-size:var(--text-size-small)] [transition:border-color_var(--transition-fast),_box-shadow_var(--transition-fast)] hover:[border-color:var(--color-brand-primary)] focus-visible:[border-color:var(--color-brand-primary)] focus-visible:[outline:2px_solid_var(--color-brand-primary)] focus-visible:[outline-offset:2px] aria-[invalid=true]:[border-color:var(--color-brand-secondary)] aria-[invalid=true]:[box-shadow:0_0_0_2px_var(--color-brand-secondary-subtle)]"
             ></textarea>
             <p
-              id="feedback-message-error"
-              class="[display:none] [margin:5px_0_0] [color:var(--color-brand-secondary-strong)] [font-size:var(--text-size-small)] peer-aria-[invalid=true]:[display:block]"
-              role="alert"
-              aria-live="polite"
+              id="feedback-message-hint"
+              class="[margin:4px_0_0] [color:var(--color-text-muted)] [font-size:var(--text-size-caption)]"
             >
-              Enter a message between 10 and 2,000 characters.
+              10–2,000 characters.
+            </p>
+            <p
+              id="feedback-message-error"
+              class="[margin:5px_0_0] [color:var(--color-brand-secondary-strong)] [font-size:var(--text-size-small)]"
+              hidden
+            >
             </p>
           </div>
 
@@ -206,8 +226,9 @@
                 name="privacy_consent"
                 type="checkbox"
                 required
+                aria-required="true"
                 aria-describedby="feedback-privacy-error"
-                class="peer [width:20px] [height:20px] [flex:0_0_auto] [accent-color:var(--color-brand-primary)] focus-visible:[outline:2px_solid_var(--color-brand-secondary)] focus-visible:[outline-offset:2px] aria-[invalid=true]:[outline:2px_solid_var(--color-brand-secondary)] aria-[invalid=false]:[outline:2px_solid_var(--color-brand-primary)]"
+                class="[width:20px] [height:20px] [flex:0_0_auto] [accent-color:var(--color-brand-primary)] focus-visible:[outline:2px_solid_var(--color-brand-primary)] focus-visible:[outline-offset:3px] aria-[invalid=true]:[box-shadow:0_0_0_2px_var(--color-brand-secondary)]"
               >
               <label for="feedback-privacy" class="[padding-block:2px] [font-size:var(--text-size-small)] [line-height:1.5]">
                 I agree to the
@@ -216,15 +237,13 @@
                   class="[color:var(--color-brand-primary-strong)] [text-decoration:underline] [text-underline-offset:2px] hover:[color:var(--color-brand-secondary-strong)] focus-visible:[outline:2px_solid_var(--color-brand-secondary)] focus-visible:[outline-offset:2px]"
                 >
                   Privacy Policy
-                </a>.
+                </a> <span aria-hidden="true" class="[color:var(--color-text-secondary)]">(required)</span>.
               </label>
               <p
                 id="feedback-privacy-error"
-                class="[grid-column:1_/_-1] [display:none] [margin:2px_0_0] [color:var(--color-brand-secondary-strong)] [font-size:var(--text-size-small)] peer-aria-[invalid=true]:[display:block]"
-                role="alert"
-                aria-live="polite"
+                class="[grid-column:1_/_-1] [margin:2px_0_0] [color:var(--color-brand-secondary-strong)] [font-size:var(--text-size-small)]"
+                hidden
               >
-                Please agree to the Privacy Policy before sending.
               </p>
             </div>
           </div>
@@ -232,9 +251,10 @@
           <button
             id="feedback-submit"
             type="submit"
-            class="button button-primary [box-sizing:border-box] [color:var(--color-text-on-brand)] [-webkit-tap-highlight-color:transparent] focus-visible:[outline:2px_solid_var(--color-brand-secondary)] focus-visible:[outline-offset:3px] [display:inline-flex] [min-height:52px] [width:100%] [align-items:center] [justify-content:center] [gap:var(--space-compact)] [padding:0_22px] [border:1px_solid_transparent] [border-radius:var(--radius-control)] [cursor:pointer] [font:inherit] [font-size:var(--text-size-body)] [font-weight:700] [transition:background_var(--transition-fast),_color_var(--transition-fast),_border-color_var(--transition-fast),_transform_var(--transition-fast),_box-shadow_var(--transition-fast)] hover:[transform:translateY(-2px)] hover:[filter:brightness(1.1)] [background:var(--color-brand-primary)] [box-shadow:var(--shadow-control)] hover:[background:var(--color-brand-primary-strong)] hover:[box-shadow:var(--shadow-raised)] active:[transform:scale(0.98)] md:[grid-column:1_/_-1] md:[width:fit-content]"
+            disabled
+            class="button button-primary [box-sizing:border-box] [color:var(--color-text-on-brand)] [-webkit-tap-highlight-color:transparent] focus-visible:[outline:2px_solid_var(--color-brand-secondary)] focus-visible:[outline-offset:3px] [display:inline-flex] [min-height:52px] [width:100%] [align-items:center] [justify-content:center] [gap:var(--space-compact)] [padding:0_22px] [border:1px_solid_transparent] [border-radius:var(--radius-control)] [cursor:pointer] [font:inherit] [font-size:var(--text-size-body)] [font-weight:700] [transition:background_var(--transition-fast),_color_var(--transition-fast),_border-color_var(--transition-fast),_transform_var(--transition-fast),_box-shadow_var(--transition-fast)] hover:[transform:translateY(-2px)] hover:[filter:brightness(1.1)] [background:var(--color-brand-primary)] [box-shadow:var(--shadow-control)] hover:[background:var(--color-brand-primary-strong)] hover:[box-shadow:var(--shadow-raised)] active:[transform:scale(0.98)] disabled:[opacity:0.55] disabled:[cursor:not-allowed] disabled:hover:[transform:none] disabled:hover:[filter:none] md:[grid-column:1_/_-1] md:[width:fit-content]"
           >
-            Send
+            Check your message
             <span aria-hidden="true">↗</span>
           </button>
         </form>
