@@ -63,7 +63,6 @@
       if (input.value) return;
 
       if (typed) {
-        // Recreate Typed so its paused state cannot block the restarted animation.
         typed.destroy();
         typed = createTyped();
       } else {
