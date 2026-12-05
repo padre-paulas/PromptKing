@@ -860,6 +860,8 @@
               name="username"
               type="text"
               placeholder="desert.rookie"
+              data-typed-input
+              data-typed-strings='["desert.rookie","prompt.pioneer","creative.rookie"]'
               minlength="3"
               maxlength="20"
               pattern="[A-Za-z0-9.]+"
@@ -883,6 +885,8 @@
               name="email"
               type="email"
               placeholder="you@example.com"
+              data-typed-input
+              data-typed-strings='["you@example.com","player@example.com","ideas@example.com"]'
               autocomplete="email"
               required
             >
@@ -917,19 +921,403 @@
       </section>
 
       <section
+        id="prompt-gallery"
+        class="[box-sizing:border-box] [padding-block:var(--space-layout)] [background:var(--color-surface-subtle)] max-[700px]:[padding-block:52px]"
+        aria-labelledby="prompt-gallery-title"
+      >
+        <div
+          class="[width:min(var(--container-max-width),_calc(100%_-_var(--container-gutter)_*_2))] [margin-inline:auto] max-[700px]:[width:min(100%_-_34px,_540px)] max-[390px]:[width:calc(100%_-_28px)]"
+        >
+          <div
+            class="[display:flex] [align-items:end] [justify-content:space-between] [gap:var(--space-component)] [margin-bottom:var(--space-card)] max-[700px]:[align-items:stretch] max-[700px]:[flex-direction:column] max-[700px]:[gap:var(--space-content-gap)]"
+          >
+            <div>
+              <p
+                class="[margin:0_0_8px] [color:var(--color-brand-primary)] [font-size:var(--text-size-caption)] [font-weight:700] [letter-spacing:0.12em] [text-transform:uppercase]"
+              >
+                05 / Prompt inspiration
+              </p>
+              <h2
+                id="prompt-gallery-title"
+                class="[margin:0] [font-family:var(--font-heading)] [font-size:var(--text-size-heading)] [font-weight:700] [letter-spacing:-0.055em] [line-height:var(--line-height-heading)]"
+              >
+                See it. Prompt it. Create it.
+              </h2>
+              <p
+                class="[max-width:660px] [margin:12px_0_0] [color:var(--color-text-secondary)] [font-size:var(--text-size-small)] [line-height:var(--line-height-body)]"
+              >
+                Pick a reference image, copy its prompt, and paste it into your favorite AI image generator to create your own take on the scene.
+              </p>
+            </div>
+            <div class="[display:flex] [flex:0_0_auto] [gap:var(--space-control-gap)]">
+              <button
+                class="[display:grid] [width:48px] [height:48px] [place-items:center] [border:1px_solid_var(--color-border-strong)] [border-radius:var(--radius-control)] [background:var(--color-surface)] [color:var(--color-text-primary)] [font-size:24px] [cursor:pointer] [transition:background_var(--transition-fast),_opacity_var(--transition-fast)] hover:[background:var(--color-brand-primary-subtle)] focus-visible:[outline:2px_solid_var(--color-brand-primary)] focus-visible:[outline-offset:3px] disabled:[opacity:0.45] disabled:[cursor:not-allowed]"
+                type="button"
+                data-gallery-prev
+                aria-label="Show previous prompt"
+                aria-controls="prompt-gallery-track"
+                disabled
+              >
+                <span aria-hidden="true">‹</span>
+              </button>
+              <button
+                class="[display:grid] [width:48px] [height:48px] [place-items:center] [border:1px_solid_var(--color-border-strong)] [border-radius:var(--radius-control)] [background:var(--color-surface)] [color:var(--color-text-primary)] [font-size:24px] [cursor:pointer] [transition:background_var(--transition-fast),_opacity_var(--transition-fast)] hover:[background:var(--color-brand-primary-subtle)] focus-visible:[outline:2px_solid_var(--color-brand-primary)] focus-visible:[outline-offset:3px] disabled:[opacity:0.45] disabled:[cursor:not-allowed]"
+                type="button"
+                data-gallery-next
+                aria-label="Show next prompt"
+                aria-controls="prompt-gallery-track"
+                disabled
+              >
+                <span aria-hidden="true">›</span>
+              </button>
+            </div>
+          </div>
+
+          <div
+            id="prompt-gallery-track"
+            class="[display:grid] [grid-auto-columns:85%] [grid-auto-flow:column] [gap:var(--space-component)] [overflow-x:auto] [padding:4px_2px_18px] [scroll-snap-type:x_mandatory] [scrollbar-width:thin] md:[grid-auto-columns:calc((100%_-_24px)_/_2)] lg:[grid-auto-columns:calc((100%_-_48px)_/_3)]"
+            role="region"
+            aria-label="Prompt image examples"
+            tabindex="0"
+          >
+            <article
+              class="[min-width:0] [overflow:hidden] [scroll-snap-align:start] [border:1px_solid_var(--color-border)] [border-radius:var(--radius-card)] [background:var(--color-surface)] [box-shadow:var(--shadow-control)]"
+            >
+              <img
+                class="[display:block] [width:100%] [height:230px] [object-fit:cover] max-[700px]:[height:210px]"
+                src="https://images.pexels.com/photos/34408978/pexels-photo-34408978.jpeg?auto=compress&amp;cs=tinysrgb&amp;h=650&amp;w=940"
+                alt="Layered mountain peaks beneath a clear sky"
+                width="940"
+                height="650"
+                loading="lazy"
+                decoding="async"
+              >
+              <div class="[padding:var(--space-component)]">
+                <p
+                  class="[margin:0_0_6px] [color:var(--color-brand-primary)] [font-size:var(--text-size-caption)] [font-weight:700] [letter-spacing:0.1em] [text-transform:uppercase]"
+                >
+                  Landscape
+                </p>
+                <h3
+                  class="[margin:0] [font-family:var(--font-heading)] [font-size:var(--text-size-subheading)] [letter-spacing:-0.04em]"
+                >
+                  Find your altitude
+                </h3>
+                <p
+                  id="gallery-prompt-mountain"
+                  class="[margin:10px_0_16px] [color:var(--color-text-secondary)] [font-size:var(--text-size-small)] [line-height:var(--line-height-body)] [user-select:text]"
+                >
+                  A serene alpine landscape at golden hour, layered mountain peaks fading into the distance, crisp natural detail, calm atmosphere, wide cinematic composition.
+                </p>
+                <button
+                  class="button button-primary [box-sizing:border-box] [display:inline-flex] [min-height:44px] [align-items:center] [justify-content:center] [gap:var(--space-control-gap)] [padding:0_16px] [border:1px_solid_transparent] [border-radius:var(--radius-control)] [background:var(--color-brand-primary)] [color:var(--color-text-on-brand)] [font:inherit] [font-size:var(--text-size-small)] [font-weight:700] [cursor:pointer] [transition:background_var(--transition-fast),_transform_var(--transition-fast)] hover:[background:var(--color-brand-primary-strong)] hover:[transform:translateY(-1px)] focus-visible:[outline:2px_solid_var(--color-brand-primary)] focus-visible:[outline-offset:3px] disabled:[opacity:0.55] disabled:[cursor:not-allowed]"
+                  type="button"
+                  data-copy-prompt
+                  aria-describedby="gallery-prompt-mountain"
+                  disabled
+                >
+                  Copy prompt
+                </button>
+              </div>
+            </article>
+
+            <article
+              class="[min-width:0] [overflow:hidden] [scroll-snap-align:start] [border:1px_solid_var(--color-border)] [border-radius:var(--radius-card)] [background:var(--color-surface)] [box-shadow:var(--shadow-control)]"
+            >
+              <img
+                class="[display:block] [width:100%] [height:230px] [object-fit:cover] max-[700px]:[height:210px]"
+                src="https://images.pexels.com/photos/285814/pexels-photo-285814.jpeg?auto=compress&amp;cs=tinysrgb&amp;h=650&amp;w=940"
+                alt="Creative workspace with a laptop and design monitors"
+                width="940"
+                height="650"
+                loading="lazy"
+                decoding="async"
+              >
+              <div class="[padding:var(--space-component)]">
+                <p
+                  class="[margin:0_0_6px] [color:var(--color-brand-primary)] [font-size:var(--text-size-caption)] [font-weight:700] [letter-spacing:0.1em] [text-transform:uppercase]"
+                >
+                  Workspace
+                </p>
+                <h3
+                  class="[margin:0] [font-family:var(--font-heading)] [font-size:var(--text-size-subheading)] [letter-spacing:-0.04em]"
+                >
+                  Make it memorable
+                </h3>
+                <p
+                  id="gallery-prompt-workspace"
+                  class="[margin:10px_0_16px] [color:var(--color-text-secondary)] [font-size:var(--text-size-small)] [line-height:var(--line-height-body)] [user-select:text]"
+                >
+                  A warm modern creative workspace, laptop and wide monitors showing colorful design projects, soft window light, natural wood desk, realistic editorial photography.
+                </p>
+                <button
+                  class="button button-primary [box-sizing:border-box] [display:inline-flex] [min-height:44px] [align-items:center] [justify-content:center] [gap:var(--space-control-gap)] [padding:0_16px] [border:1px_solid_transparent] [border-radius:var(--radius-control)] [background:var(--color-brand-primary)] [color:var(--color-text-on-brand)] [font:inherit] [font-size:var(--text-size-small)] [font-weight:700] [cursor:pointer] [transition:background_var(--transition-fast),_transform_var(--transition-fast)] hover:[background:var(--color-brand-primary-strong)] hover:[transform:translateY(-1px)] focus-visible:[outline:2px_solid_var(--color-brand-primary)] focus-visible:[outline-offset:3px] disabled:[opacity:0.55] disabled:[cursor:not-allowed]"
+                  type="button"
+                  data-copy-prompt
+                  aria-describedby="gallery-prompt-workspace"
+                  disabled
+                >
+                  Copy prompt
+                </button>
+              </div>
+            </article>
+
+            <article
+              class="[min-width:0] [overflow:hidden] [scroll-snap-align:start] [border:1px_solid_var(--color-border)] [border-radius:var(--radius-card)] [background:var(--color-surface)] [box-shadow:var(--shadow-control)]"
+            >
+              <img
+                class="[display:block] [width:100%] [height:230px] [object-fit:cover] max-[700px]:[height:210px]"
+                src="https://images.pexels.com/photos/40521312/pexels-photo-40521312.jpeg?auto=compress&amp;cs=tinysrgb&amp;h=650&amp;w=940"
+                alt="A river winding through a dense autumn forest"
+                width="940"
+                height="650"
+                loading="lazy"
+                decoding="async"
+              >
+              <div class="[padding:var(--space-component)]">
+                <p
+                  class="[margin:0_0_6px] [color:var(--color-brand-primary)] [font-size:var(--text-size-caption)] [font-weight:700] [letter-spacing:0.1em] [text-transform:uppercase]"
+                >
+                  Nature
+                </p>
+                <h3
+                  class="[margin:0] [font-family:var(--font-heading)] [font-size:var(--text-size-subheading)] [letter-spacing:-0.04em]"
+                >
+                  Follow the signal
+                </h3>
+                <p
+                  id="gallery-prompt-river"
+                  class="[margin:10px_0_16px] [color:var(--color-text-secondary)] [font-size:var(--text-size-small)] [line-height:var(--line-height-body)] [user-select:text]"
+                >
+                  A winding river cutting through a lush autumn forest, rich green and amber foliage, soft overcast light, viewed from above, detailed cinematic landscape photography.
+                </p>
+                <button
+                  class="button button-primary [box-sizing:border-box] [display:inline-flex] [min-height:44px] [align-items:center] [justify-content:center] [gap:var(--space-control-gap)] [padding:0_16px] [border:1px_solid_transparent] [border-radius:var(--radius-control)] [background:var(--color-brand-primary)] [color:var(--color-text-on-brand)] [font:inherit] [font-size:var(--text-size-small)] [font-weight:700] [cursor:pointer] [transition:background_var(--transition-fast),_transform_var(--transition-fast)] hover:[background:var(--color-brand-primary-strong)] hover:[transform:translateY(-1px)] focus-visible:[outline:2px_solid_var(--color-brand-primary)] focus-visible:[outline-offset:3px] disabled:[opacity:0.55] disabled:[cursor:not-allowed]"
+                  type="button"
+                  data-copy-prompt
+                  aria-describedby="gallery-prompt-river"
+                  disabled
+                >
+                  Copy prompt
+                </button>
+              </div>
+            </article>
+          </div>
+          <p
+            id="prompt-gallery-status"
+            class="[min-height:1.5em] [margin:4px_0_0] [color:var(--color-text-secondary)] [font-size:var(--text-size-small)]"
+            role="status"
+            aria-live="polite"
+          ></p>
+        </div>
+      </section>
+
+      <section
+        id="community-voices"
+        class="[box-sizing:border-box] [padding-block:var(--space-layout)] [background:var(--color-canvas)] max-[700px]:[padding-block:52px]"
+        aria-labelledby="community-voices-title"
+      >
+        <div
+          class="[width:min(var(--container-max-width),_calc(100%_-_var(--container-gutter)_*_2))] [margin-inline:auto] max-[700px]:[width:min(100%_-_34px,_540px)] max-[390px]:[width:calc(100%_-_28px)]"
+        >
+          <div
+            class="[display:flex] [align-items:end] [justify-content:space-between] [gap:var(--space-component)] [margin-bottom:var(--space-card)] max-[700px]:[align-items:stretch] max-[700px]:[flex-direction:column] max-[700px]:[gap:var(--space-content-gap)]"
+          >
+            <div>
+              <p
+                class="[margin:0_0_8px] [color:var(--color-brand-primary)] [font-size:var(--text-size-caption)] [font-weight:700] [letter-spacing:0.12em] [text-transform:uppercase]"
+              >
+                06 / Voices from the arena
+              </p>
+              <h2
+                id="community-voices-title"
+                class="[margin:0] [font-family:var(--font-heading)] [font-size:var(--text-size-heading)] [font-weight:700] [letter-spacing:-0.055em] [line-height:var(--line-height-heading)]"
+              >
+                Good ideas travel further together.
+              </h2>
+              <p
+                class="[max-width:660px] [margin:12px_0_0] [color:var(--color-text-secondary)] [font-size:var(--text-size-small)] [line-height:var(--line-height-body)]"
+              >
+                Hear how players use quick prompt duels to sharpen their thinking and bring fresh ideas to their work.
+              </p>
+            </div>
+            <div class="[display:flex] [flex:0_0_auto] [gap:var(--space-control-gap)]">
+              <button
+                class="[display:grid] [width:48px] [height:48px] [place-items:center] [border:1px_solid_var(--color-border-strong)] [border-radius:var(--radius-control)] [background:var(--color-surface)] [color:var(--color-text-primary)] [font-size:24px] [cursor:pointer] [transition:background_var(--transition-fast),_opacity_var(--transition-fast)] hover:[background:var(--color-brand-primary-subtle)] focus-visible:[outline:2px_solid_var(--color-brand-primary)] focus-visible:[outline-offset:3px] disabled:[opacity:0.45] disabled:[cursor:not-allowed]"
+                type="button"
+                data-testimonial-prev
+                aria-label="Show previous testimonials"
+                aria-controls="testimonial-track"
+                disabled
+              >
+                <span aria-hidden="true">‹</span>
+              </button>
+              <button
+                class="[display:grid] [width:48px] [height:48px] [place-items:center] [border:1px_solid_var(--color-border-strong)] [border-radius:var(--radius-control)] [background:var(--color-surface)] [color:var(--color-text-primary)] [font-size:24px] [cursor:pointer] [transition:background_var(--transition-fast),_opacity_var(--transition-fast)] hover:[background:var(--color-brand-primary-subtle)] focus-visible:[outline:2px_solid_var(--color-brand-primary)] focus-visible:[outline-offset:3px] disabled:[opacity:0.45] disabled:[cursor:not-allowed]"
+                type="button"
+                data-testimonial-next
+                aria-label="Show next testimonials"
+                aria-controls="testimonial-track"
+                disabled
+              >
+                <span aria-hidden="true">›</span>
+              </button>
+            </div>
+          </div>
+
+          <div
+            id="testimonial-track"
+            class="[display:grid] [grid-auto-columns:88%] [grid-auto-flow:column] [gap:var(--space-component)] [overflow-x:auto] [padding:4px_2px_18px] [scroll-snap-type:x_mandatory] [scrollbar-width:thin] md:[grid-auto-columns:calc((100%_-_24px)_/_2)] lg:[grid-auto-columns:calc((100%_-_48px)_/_3)]"
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="Testimonials from Prompt King players"
+            tabindex="0"
+          >
+            <article
+              class="[height:100%] [min-width:0] [scroll-snap-align:start]"
+              role="group"
+              aria-roledescription="slide"
+              aria-label="1 of 5"
+            >
+              <div
+                class="[display:flex] [height:100%] [min-height:330px] [flex-direction:column] [justify-content:space-between] [padding:var(--space-component)] [border:1px_solid_var(--color-border)] [border-radius:var(--radius-card)] [background:var(--color-surface)] [box-shadow:var(--shadow-control)] [transition:transform_var(--transition-fast),_box-shadow_var(--transition-fast)] hover:[transform:translateY(-2px)] hover:[box-shadow:var(--shadow-raised)]"
+              >
+                <div>
+                  <span
+                    class="[display:grid] [width:44px] [height:44px] [place-items:center] [border-radius:var(--radius-control)] [background:var(--color-brand-primary-subtle)] [color:var(--color-brand-primary-strong)] [font-family:var(--font-heading)] [font-size:32px] [font-weight:700] [line-height:1]"
+                    aria-hidden="true"
+                  >
+                    “
+                  </span>
+                  <blockquote
+                    class="[margin:24px_0_28px] [color:var(--color-text-primary)] [font-size:var(--text-size-body)] [font-weight:500] [line-height:1.55]"
+                  >
+                    Prompt King turned the vague ideas in my head into a real competitive edge. Every duel makes me sharper, faster, and much more intentional with my words.
+                  </blockquote>
+                </div>
+                <footer
+                  class="[display:flex] [align-items:center] [gap:var(--space-control-gap)] [border-top:1px_solid_var(--color-border)] [padding-top:16px]"
+                >
+                  <img
+                    class="[width:44px] [height:44px] [flex:0_0_auto] [border-radius:50%] [object-fit:cover]"
+                    src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&amp;fit=crop&amp;w=160&amp;q=85"
+                    alt=""
+                    width="44"
+                    height="44"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                  <div>
+                    <cite class="[display:block] [color:var(--color-text-primary)] [font-size:var(--text-size-small)] [font-style:normal] [font-weight:700]">Maya Chen</cite>
+                    <p class="[margin:2px_0_0] [color:var(--color-text-secondary)] [font-size:var(--text-size-caption)]">Product designer · Toronto</p>
+                  </div>
+                </footer>
+              </div>
+            </article>
+
+            <article
+              class="[height:100%] [min-width:0] [scroll-snap-align:start]"
+              role="group"
+              aria-roledescription="slide"
+              aria-label="2 of 5"
+            >
+              <div
+                class="[display:flex] [height:100%] [min-height:330px] [flex-direction:column] [justify-content:space-between] [padding:var(--space-component)] [border:1px_solid_var(--color-border)] [border-radius:var(--radius-card)] [background:var(--color-surface)] [box-shadow:var(--shadow-control)] [transition:transform_var(--transition-fast),_box-shadow_var(--transition-fast)] hover:[transform:translateY(-2px)] hover:[box-shadow:var(--shadow-raised)]"
+              >
+                <div>
+                  <span class="[display:grid] [width:44px] [height:44px] [place-items:center] [border-radius:var(--radius-control)] [background:var(--color-accent-reward-subtle)] [color:var(--color-state-warning-strong)] [font-family:var(--font-heading)] [font-size:32px] [font-weight:700] [line-height:1]" aria-hidden="true">“</span>
+                  <blockquote class="[margin:24px_0_28px] [color:var(--color-text-primary)] [font-size:var(--text-size-body)] [font-weight:500] [line-height:1.55]">
+                    It feels like a gym for creative thinking. The rounds are short, the feedback is honest, and I leave every session with a prompt I actually want to use.
+                  </blockquote>
+                </div>
+                <footer class="[display:flex] [align-items:center] [gap:var(--space-control-gap)] [border-top:1px_solid_var(--color-border)] [padding-top:16px]">
+                  <img class="[width:44px] [height:44px] [flex:0_0_auto] [border-radius:50%] [object-fit:cover]" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&amp;fit=crop&amp;w=160&amp;q=85" alt="" width="44" height="44" loading="lazy" decoding="async">
+                  <div>
+                    <cite class="[display:block] [color:var(--color-text-primary)] [font-size:var(--text-size-small)] [font-style:normal] [font-weight:700]">Jordan Blake</cite>
+                    <p class="[margin:2px_0_0] [color:var(--color-text-secondary)] [font-size:var(--text-size-caption)]">Creative lead · London</p>
+                  </div>
+                </footer>
+              </div>
+            </article>
+
+            <article class="[height:100%] [min-width:0] [scroll-snap-align:start]" role="group" aria-roledescription="slide" aria-label="3 of 5">
+              <div class="[display:flex] [height:100%] [min-height:330px] [flex-direction:column] [justify-content:space-between] [padding:var(--space-component)] [border:1px_solid_var(--color-border)] [border-radius:var(--radius-card)] [background:var(--color-surface)] [box-shadow:var(--shadow-control)] [transition:transform_var(--transition-fast),_box-shadow_var(--transition-fast)] hover:[transform:translateY(-2px)] hover:[box-shadow:var(--shadow-raised)]">
+                <div>
+                  <span class="[display:grid] [width:44px] [height:44px] [place-items:center] [border-radius:var(--radius-control)] [background:var(--color-brand-primary-subtle)] [color:var(--color-brand-primary-strong)] [font-family:var(--font-heading)] [font-size:32px] [font-weight:700] [line-height:1]" aria-hidden="true">“</span>
+                  <blockquote class="[margin:24px_0_28px] [color:var(--color-text-primary)] [font-size:var(--text-size-body)] [font-weight:500] [line-height:1.55]">
+                    I joined for the leaderboard and stayed for the community. Prompt King is the rare place where learning feels playful, focused, and genuinely rewarding.
+                  </blockquote>
+                </div>
+                <footer class="[display:flex] [align-items:center] [gap:var(--space-control-gap)] [border-top:1px_solid_var(--color-border)] [padding-top:16px]">
+                  <img class="[width:44px] [height:44px] [flex:0_0_auto] [border-radius:50%] [object-fit:cover]" src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&amp;fit=crop&amp;w=160&amp;q=85" alt="" width="44" height="44" loading="lazy" decoding="async">
+                  <div>
+                    <cite class="[display:block] [color:var(--color-text-primary)] [font-size:var(--text-size-small)] [font-style:normal] [font-weight:700]">Lina Okafor</cite>
+                    <p class="[margin:2px_0_0] [color:var(--color-text-secondary)] [font-size:var(--text-size-caption)]">AI strategist · Lagos</p>
+                  </div>
+                </footer>
+              </div>
+            </article>
+
+            <article class="[height:100%] [min-width:0] [scroll-snap-align:start]" role="group" aria-roledescription="slide" aria-label="4 of 5">
+              <div class="[display:flex] [height:100%] [min-height:330px] [flex-direction:column] [justify-content:space-between] [padding:var(--space-component)] [border:1px_solid_var(--color-border)] [border-radius:var(--radius-card)] [background:var(--color-surface)] [box-shadow:var(--shadow-control)] [transition:transform_var(--transition-fast),_box-shadow_var(--transition-fast)] hover:[transform:translateY(-2px)] hover:[box-shadow:var(--shadow-raised)]">
+                <div>
+                  <span class="[display:grid] [width:44px] [height:44px] [place-items:center] [border-radius:var(--radius-control)] [background:var(--color-accent-reward-subtle)] [color:var(--color-state-warning-strong)] [font-family:var(--font-heading)] [font-size:32px] [font-weight:700] [line-height:1]" aria-hidden="true">“</span>
+                  <blockquote class="[margin:24px_0_28px] [color:var(--color-text-primary)] [font-size:var(--text-size-body)] [font-weight:500] [line-height:1.55]">
+                    The constraints are the magic. They force you to cut the noise, find the signal, and make a point that lands in just a few words.
+                  </blockquote>
+                </div>
+                <footer class="[display:flex] [align-items:center] [gap:var(--space-control-gap)] [border-top:1px_solid_var(--color-border)] [padding-top:16px]">
+                  <img class="[width:44px] [height:44px] [flex:0_0_auto] [border-radius:50%] [object-fit:cover]" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&amp;fit=crop&amp;w=160&amp;q=85" alt="" width="44" height="44" loading="lazy" decoding="async">
+                  <div>
+                    <cite class="[display:block] [color:var(--color-text-primary)] [font-size:var(--text-size-small)] [font-style:normal] [font-weight:700]">Ethan Williams</cite>
+                    <p class="[margin:2px_0_0] [color:var(--color-text-secondary)] [font-size:var(--text-size-caption)]">Founder · Melbourne</p>
+                  </div>
+                </footer>
+              </div>
+            </article>
+
+            <article class="[height:100%] [min-width:0] [scroll-snap-align:start]" role="group" aria-roledescription="slide" aria-label="5 of 5">
+              <div class="[display:flex] [height:100%] [min-height:330px] [flex-direction:column] [justify-content:space-between] [padding:var(--space-component)] [border:1px_solid_var(--color-border)] [border-radius:var(--radius-card)] [background:var(--color-surface)] [box-shadow:var(--shadow-control)] [transition:transform_var(--transition-fast),_box-shadow_var(--transition-fast)] hover:[transform:translateY(-2px)] hover:[box-shadow:var(--shadow-raised)]">
+                <div>
+                  <span class="[display:grid] [width:44px] [height:44px] [place-items:center] [border-radius:var(--radius-control)] [background:var(--color-brand-primary-subtle)] [color:var(--color-brand-primary-strong)] [font-family:var(--font-heading)] [font-size:32px] [font-weight:700] [line-height:1]" aria-hidden="true">“</span>
+                  <blockquote class="[margin:24px_0_28px] [color:var(--color-text-primary)] [font-size:var(--text-size-body)] [font-weight:500] [line-height:1.55]">
+                    A brilliant ritual for anyone who works with ideas. One week in, I was already writing clearer briefs and getting to the good stuff much sooner.
+                  </blockquote>
+                </div>
+                <footer class="[display:flex] [align-items:center] [gap:var(--space-control-gap)] [border-top:1px_solid_var(--color-border)] [padding-top:16px]">
+                  <img class="[width:44px] [height:44px] [flex:0_0_auto] [border-radius:50%] [object-fit:cover]" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&amp;fit=crop&amp;w=160&amp;q=85" alt="" width="44" height="44" loading="lazy" decoding="async">
+                  <div>
+                    <cite class="[display:block] [color:var(--color-text-primary)] [font-size:var(--text-size-small)] [font-style:normal] [font-weight:700]">Sofia Alvarez</cite>
+                    <p class="[margin:2px_0_0] [color:var(--color-text-secondary)] [font-size:var(--text-size-caption)]">Brand director · Madrid</p>
+                  </div>
+                </footer>
+              </div>
+            </article>
+          </div>
+
+          <p
+            id="testimonial-status"
+            class="[min-height:1.5em] [margin:4px_0_0] [color:var(--color-text-secondary)] [font-size:var(--text-size-small)]"
+            role="status"
+            aria-live="polite"
+          ></p>
+        </div>
+      </section>
+
+      <section
         class="location-section"
         id="location"
         aria-labelledby="location-title"
       >
         <div class="location-inner">
           <h2 class="location-title" id="location-title">
-            Find HQ in Lviv
+            Find our HQ in Lviv
           </h2>
           <figure class="location-map">
             <iframe
               src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d889.0840907305443!2d24.031464397123457!3d49.841874120620226!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x473add005963f845%3A0x35462a0ac4c96342!2sRatusha!5e1!3m2!1sen!2spl!4v1796244128083!5m2!1sen!2spl"
-              title="Google Maps location of Ratusha in Lviv, Ukraine"
-              loading="lazy"
+              title="Google Maps location of Prompt King HQ in Lviv, Ukraine"
+              loading="eager"
               allowfullscreen
               referrerpolicy="strict-origin-when-cross-origin"
             ></iframe>
@@ -1037,6 +1425,10 @@
       </div>
     </footer>
 
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.1.0/dist/typed.umd.js"></script>
+    <script src="assets/js/typed-inputs.js"></script>
+    <script src="assets/js/prompt-gallery.js"></script>
+    <script src="assets/js/testimonials-carousel.js"></script>
     <script class="[box-sizing:border-box]">
       const searchInput = document.querySelector("#tournament-search");
       const cards = [...document.querySelectorAll(".tournament-card")];
