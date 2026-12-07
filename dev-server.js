@@ -137,10 +137,74 @@ const server = http.createServer(async (req, res) => {
     }
 
     const ext = path.extname(resolvedPath).toLowerCase();
+    const contentType = MIME_TYPES[ext] || "application/octet-stream";
+    const fileSize = stats.size;
+    const rangeHeader = req.headers.range;
+
+    if (rangeHeader) {
+      const match = /^bytes=(\d*)-(\d*)$/.exec(rangeHeader.trim());
+      if (!match) {
+        res.writeHead(416, { "Content-Range": `bytes */${fileSize}` });
+        res.end();
+        return;
+      }
+
+      let start = match[1] ? Number.parseInt(match[1], 10) : 0;
+      let end = match[2] ? Number.parseInt(match[2], 10) : fileSize - 1;
+
+      if (!match[1] && match[2]) {
+        const suffixLength = Number.parseInt(match[2], 10);
+        start = Math.max(0, fileSize - suffixLength);
+        end = fileSize - 1;
+      }
+
+      if (
+        Number.isNaN(start) ||
+        Number.isNaN(end) ||
+        start < 0 ||
+        start >= fileSize ||
+        end < start
+      ) {
+        res.writeHead(416, { "Content-Range": `bytes */${fileSize}` });
+        res.end();
+        return;
+      }
+
+      end = Math.min(end, fileSize - 1);
+      const chunkSize = end - start + 1;
+
+      res.writeHead(206, {
+        "Content-Type": contentType,
+        "Content-Length": chunkSize,
+        "Content-Range": `bytes ${start}-${end}/${fileSize}`,
+        "Accept-Ranges": "bytes",
+      });
+
+      if (req.method === "HEAD") {
+        res.end();
+        return;
+      }
+
+      const stream = fs.createReadStream(resolvedPath, { start, end });
+      res.on("close", () => stream.destroy());
+      stream.pipe(res);
+      return;
+    }
+
     res.writeHead(200, {
-      "Content-Type": MIME_TYPES[ext] || "application/octet-stream",
+      "Content-Type": contentType,
+      "Content-Length": fileSize,
+      "Accept-Ranges": "bytes",
     });
-    fs.createReadStream(resolvedPath).pipe(res);
+
+    if (req.method === "HEAD") {
+      res.end();
+      return;
+    }
+
+    const stream = fs.createReadStream(resolvedPath);
+    res.on("close", () => stream.destroy());
+    stream.pipe(res);
   });
 });
 

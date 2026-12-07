@@ -4,10 +4,14 @@
   const MIN_PROMPT_LENGTH = 10;
   const MAX_PROMPT_LENGTH = 300;
   const API_ENDPOINT = "/api/generate";
-  const REQUEST_TIMEOUT_MS = 25000;
-  const CANVAS_SIZE = 32;
+  const REQUEST_TIMEOUT_MS = 35000;
+  const CANVAS_WIDTH = 32;
+  const CANVAS_HEIGHT = 24;
+  const SEMANTIC_WEIGHT = 0.75;
+  const VISUAL_WEIGHT = 0.25;
 
   const referenceSelect = document.querySelector("#reference-select");
+  const modelSelect = document.querySelector("#model-select");
   const referenceImage = document.querySelector("#reference-image");
   const generatedBox = document.querySelector("#generated-box");
   const generatedImage = document.querySelector("#generated-image");
@@ -295,19 +299,48 @@
     }
 
     const canvas = document.createElement("canvas");
-    canvas.width = CANVAS_SIZE;
-    canvas.height = CANVAS_SIZE;
+    canvas.width = CANVAS_WIDTH;
+    canvas.height = CANVAS_HEIGHT;
 
     const context = canvas.getContext("2d", { willReadFrequently: true });
     if (!context) {
       throw new Error("2D Canvas is not supported for similarity scoring.");
     }
 
-    context.clearRect(0, 0, CANVAS_SIZE, CANVAS_SIZE);
-    context.drawImage(imgElement, 0, 0, CANVAS_SIZE, CANVAS_SIZE);
+    // Center-crop to match CSS object-cover in the 4:3 comparison frames
+    const targetAspect = CANVAS_WIDTH / CANVAS_HEIGHT;
+    const srcWidth = imgElement.naturalWidth;
+    const srcHeight = imgElement.naturalHeight;
+    const srcAspect = srcWidth / srcHeight;
+
+    let cropX = 0;
+    let cropY = 0;
+    let cropW = srcWidth;
+    let cropH = srcHeight;
+
+    if (srcAspect > targetAspect) {
+      cropW = srcHeight * targetAspect;
+      cropX = (srcWidth - cropW) / 2;
+    } else if (srcAspect < targetAspect) {
+      cropH = srcWidth / targetAspect;
+      cropY = (srcHeight - cropH) / 2;
+    }
+
+    context.clearRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
+    context.drawImage(
+      imgElement,
+      cropX,
+      cropY,
+      cropW,
+      cropH,
+      0,
+      0,
+      CANVAS_WIDTH,
+      CANVAS_HEIGHT,
+    );
 
     try {
-      return context.getImageData(0, 0, CANVAS_SIZE, CANVAS_SIZE).data;
+      return context.getImageData(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT).data;
     } catch {
       throw new Error("Unable to read image pixels due to CORS restrictions.");
     }
@@ -317,7 +350,7 @@
     const refPixels = extractNormalizedPixels(refImg);
     const genPixels = extractNormalizedPixels(genImg);
 
-    const pixelCount = CANVAS_SIZE * CANVAS_SIZE;
+    const pixelCount = CANVAS_WIDTH * CANVAS_HEIGHT;
     const expectedLength = pixelCount * 4;
 
     if (
@@ -413,12 +446,19 @@
       controller.abort();
     }, REQUEST_TIMEOUT_MS);
 
+    const modelTier =
+      modelSelect && modelSelect.value === "quality" ? "quality" : "fast";
+
     isGenerating = true;
     generateBtn.disabled = true;
     setError("", false);
     setSimilarityDisplay(null);
     setGeneratedBoxState("loading");
-    setStatus("Generating image from your prompt...");
+    setStatus(
+      modelTier === "quality"
+        ? "Generating high-quality 4:3 image (FLUX.2)..."
+        : "Generating image from your prompt...",
+    );
 
     try {
       const response = await fetch(API_ENDPOINT, {
@@ -430,6 +470,7 @@
         body: JSON.stringify({
           prompt: validation.trimmed,
           referenceId: selected.id,
+          modelTier,
         }),
         signal: controller.signal,
       });
@@ -487,12 +528,34 @@
 
       setGeneratedBoxState("result");
 
-      const similarity = calculateVisualSimilarity(
+      const visualSimilarity = calculateVisualSimilarity(
         referenceImage,
         generatedImage,
       );
-      setSimilarityDisplay(similarity);
-      setStatus(`Generation complete. Visual similarity: ${similarity}%.`);
+
+      const rawSemantic =
+        payload && typeof payload.semanticScore === "number"
+          ? payload.semanticScore
+          : null;
+      const hasSemantic = rawSemantic !== null && Number.isFinite(rawSemantic);
+
+      if (hasSemantic) {
+        const clampedSemantic = Math.round(
+          Math.max(0, Math.min(100, rawSemantic)),
+        );
+        const combinedScore = Math.round(
+          clampedSemantic * SEMANTIC_WEIGHT + visualSimilarity * VISUAL_WEIGHT,
+        );
+        setSimilarityDisplay(combinedScore);
+        setStatus(
+          `Generation complete. Overall: ${combinedScore}% (Semantic AI: ${clampedSemantic}% · Color & Layout: ${visualSimilarity}%).`,
+        );
+      } else {
+        setSimilarityDisplay(visualSimilarity);
+        setStatus(
+          `Generation complete. Visual similarity: ${visualSimilarity}%.`,
+        );
+      }
     } catch (error) {
       if (currentRequestId !== requestSequence) {
         return;

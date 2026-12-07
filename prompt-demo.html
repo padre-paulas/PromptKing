@@ -54,7 +54,7 @@
         </a>
         <a
           id="prompt-demo-preview-back-link"
-          href="index.html#promo-video"
+          href="index.html#prompt-demo"
           class="inline-flex min-h-[44px] items-center rounded-[var(--radius-control)] border border-[var(--color-border)] px-4 text-[length:var(--text-size-small)] font-semibold text-[var(--color-text-secondary)] no-underline transition-colors duration-150 hover:bg-[var(--color-brand-primary-subtle)] hover:text-[var(--color-brand-primary-strong)] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[var(--color-brand-secondary)]"
         >
           Back to landing
@@ -118,71 +118,101 @@
             id="prompt-demo-card"
             class="flex flex-col gap-5 rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] p-4 shadow-[var(--shadow-raised)] sm:p-6"
           >
-            <!-- Top Bar: Reference Selector + Similarity Score -->
+            <!-- Top Bar: Reference & Model Selectors + Similarity Score -->
             <div
               id="prompt-demo-topbar"
-              class="flex flex-col gap-3 border-b border-[var(--color-border)] pb-4 sm:flex-row sm:items-center sm:justify-between"
+              class="flex flex-col gap-3 border-b border-[var(--color-border)] pb-4 md:flex-row md:items-center md:justify-between"
             >
               <div
-                id="reference-select-group"
-                class="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-2.5"
+                id="prompt-demo-selectors"
+                class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4"
               >
-                <label
-                  id="reference-select-label"
-                  for="reference-select"
-                  class="text-[length:var(--text-size-small)] font-bold text-[var(--color-text-primary)]"
+                <div
+                  id="reference-select-group"
+                  class="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-2"
                 >
-                  Reference
-                </label>
-                <select
-                  id="reference-select"
-                  name="reference_image"
-                  class="box-border min-h-[44px] w-full cursor-pointer rounded-[var(--radius-control)] border border-[var(--color-border-strong)] bg-[var(--color-surface-warm)] px-3 font-[inherit] text-[length:var(--text-size-small)] font-semibold text-[var(--color-text-primary)] transition-[border-color,box-shadow] duration-150 hover:border-[var(--color-brand-primary)] focus-visible:border-[var(--color-brand-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-primary)] sm:w-auto sm:min-w-[230px]"
+                  <label
+                    id="reference-select-label"
+                    for="reference-select"
+                    class="text-[length:var(--text-size-small)] font-bold text-[var(--color-text-primary)]"
+                  >
+                    Reference
+                  </label>
+                  <select
+                    id="reference-select"
+                    name="reference_image"
+                    class="box-border min-h-[44px] w-full cursor-pointer rounded-[var(--radius-control)] border border-[var(--color-border-strong)] bg-[var(--color-surface-warm)] px-3 font-[inherit] text-[length:var(--text-size-small)] font-semibold text-[var(--color-text-primary)] transition-[border-color,box-shadow] duration-150 hover:border-[var(--color-brand-primary)] focus-visible:border-[var(--color-brand-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-primary)] sm:w-auto sm:min-w-[215px]"
+                  >
+                    <option
+                      id="reference-option-alpine"
+                      value="alpine-landscape"
+                      data-id="alpine-landscape"
+                      data-src="assets/images/demo/alpine_landscape.webp"
+                      data-alt="Sunlit rocky alpine mountain peaks rising above a green meadow and pine forest under a clear blue sky"
+                      selected
+                    >
+                      Alpine Landscape
+                    </option>
+                    <option
+                      id="reference-option-himeji"
+                      value="himeji-blossom"
+                      data-id="himeji-blossom"
+                      data-src="assets/images/demo/himeji_blossom.webp"
+                      data-alt="Himeji Castle framed by blooming pink cherry blossoms, a red bridge, and a wooden boat on the moat"
+                    >
+                      Himeji Cherry Blossoms
+                    </option>
+                    <option
+                      id="reference-option-tokyo"
+                      value="tokyo-blossom"
+                      data-id="tokyo-blossom"
+                      data-src="assets/images/demo/tokyo_blossom.jpg"
+                      data-alt="Tokyo city street lined with a dense canopy of white cherry blossoms, traffic lights, and a cyclist"
+                    >
+                      Tokyo Sakura Street
+                    </option>
+                    <option
+                      id="reference-option-fashion"
+                      value="fashion-editorial"
+                      data-id="fashion-editorial"
+                      data-src="assets/images/demo/fashion.webp"
+                      data-alt="Woman in a burgundy wool coat, sunglasses, and black leather gloves holding shopping bags against a modern white facade"
+                    >
+                      Editorial Fashion Portrait
+                    </option>
+                  </select>
+                </div>
+
+                <div
+                  id="model-select-group"
+                  class="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-2"
                 >
-                  <option
-                    id="reference-option-alpine"
-                    value="alpine-landscape"
-                    data-id="alpine-landscape"
-                    data-src="assets/images/demo/alpine_landscape.webp"
-                    data-alt="Sunlit rocky alpine mountain peaks rising above a green meadow and pine forest under a clear blue sky"
-                    selected
+                  <label
+                    id="model-select-label"
+                    for="model-select"
+                    class="text-[length:var(--text-size-small)] font-bold text-[var(--color-text-primary)]"
                   >
-                    Alpine Landscape
-                  </option>
-                  <option
-                    id="reference-option-himeji"
-                    value="himeji-blossom"
-                    data-id="himeji-blossom"
-                    data-src="assets/images/demo/himeji_blossom.webp"
-                    data-alt="Himeji Castle framed by blooming pink cherry blossoms, a red bridge, and a wooden boat on the moat"
+                    Model
+                  </label>
+                  <select
+                    id="model-select"
+                    name="model_tier"
+                    class="box-border min-h-[44px] w-full cursor-pointer rounded-[var(--radius-control)] border border-[var(--color-border-strong)] bg-[var(--color-surface-warm)] px-3 font-[inherit] text-[length:var(--text-size-small)] font-semibold text-[var(--color-text-primary)] transition-[border-color,box-shadow] duration-150 hover:border-[var(--color-brand-primary)] focus-visible:border-[var(--color-brand-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-primary)] sm:w-auto sm:min-w-[215px]"
                   >
-                    Himeji Cherry Blossoms
-                  </option>
-                  <option
-                    id="reference-option-tokyo"
-                    value="tokyo-blossom"
-                    data-id="tokyo-blossom"
-                    data-src="assets/images/demo/tokyo_blossom.jpg"
-                    data-alt="Tokyo city street lined with a dense canopy of white cherry blossoms, traffic lights, and a cyclist"
-                  >
-                    Tokyo Sakura Street
-                  </option>
-                  <option
-                    id="reference-option-fashion"
-                    value="fashion-editorial"
-                    data-id="fashion-editorial"
-                    data-src="assets/images/demo/fashion.webp"
-                    data-alt="Woman in a burgundy wool coat, sunglasses, and black leather gloves holding shopping bags against a modern white facade"
-                  >
-                    Editorial Fashion Portrait
-                  </option>
-                </select>
+                    <option id="model-option-fast" value="fast" selected>
+                      Fast (FLUX.1 Schnell)
+                    </option>
+                    <option id="model-option-quality" value="quality">
+                      High Quality (FLUX.2 Klein)
+                    </option>
+                  </select>
+                </div>
               </div>
 
               <output
                 id="similarity-score"
                 aria-live="polite"
-                class="inline-flex min-h-[40px] w-fit items-center rounded-[var(--radius-pill)] border border-[var(--color-border)] bg-[var(--color-brand-primary-subtle)] px-4 font-[var(--font-heading)] text-[length:var(--text-size-small)] font-bold tabular-nums text-[var(--color-brand-primary-strong)]"
+                class="inline-flex min-h-[40px] w-fit shrink-0 items-center rounded-[var(--radius-pill)] border border-[var(--color-border)] bg-[var(--color-brand-primary-subtle)] px-4 font-[var(--font-heading)] text-[length:var(--text-size-small)] font-bold tabular-nums text-[var(--color-brand-primary-strong)]"
               >
                 Similarity: —%
               </output>

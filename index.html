@@ -39,7 +39,7 @@
     ></script>
     <link
       rel="stylesheet"
-      href="css/styles.css?v=location-map-v3"
+      href="css/styles.css?v=prompt-demo-v2"
       class="[box-sizing:border-box]"
     >
   </head>
@@ -208,6 +208,305 @@
           <source src="assets/images/PromotionalVideo_1.mp4" type="video/mp4">
           Your browser does not support HTML video.
         </video>
+      </section>
+
+      <section
+        id="prompt-demo"
+        aria-labelledby="prompt-demo-title"
+        class="border-y border-[var(--color-border)] bg-[var(--color-surface-subtle)] py-12 sm:py-14 lg:py-[var(--space-layout)]"
+      >
+        <div
+          id="prompt-demo-container"
+          class="mx-auto w-[calc(100%-28px)] sm:w-[min(100%-34px,540px)] md:w-[min(var(--container-max-width),calc(100%-var(--container-gutter)*2))]"
+        >
+          <header id="prompt-demo-header" class="mb-6">
+            <p
+              id="prompt-demo-eyebrow"
+              class="m-0 mb-2 text-[length:var(--text-size-caption)] font-bold uppercase tracking-[0.12em] text-[var(--color-brand-primary-strong)]"
+            >
+              Live Demo / Image Recreation
+            </p>
+            <h2
+              id="prompt-demo-title"
+              class="m-0 font-[var(--font-heading)] text-[1.625rem] font-bold leading-[1.14] tracking-[-0.055em] text-[var(--color-text-primary)] sm:text-[length:var(--text-size-heading)]"
+            >
+              Recreate the scene
+              <span
+                id="prompt-demo-title-accent"
+                class="text-[var(--color-brand-primary)]"
+              >
+                with words.
+              </span>
+            </h2>
+            <p
+              id="prompt-demo-subtitle"
+              class="mt-2 mb-0 max-w-[580px] text-[length:var(--text-size-small)] text-[var(--color-text-secondary)]"
+            >
+              Pick a reference image, describe it in up to 300 characters, and
+              see how closely your AI result matches the original.
+            </p>
+          </header>
+
+          <noscript id="prompt-demo-noscript">
+            <p
+              id="prompt-demo-noscript-notice"
+              role="status"
+              class="mb-4 rounded-[var(--radius-control)] border border-[var(--color-border-strong)] bg-[var(--color-accent-reward-subtle)] p-3.5 text-[length:var(--text-size-small)] font-medium text-[var(--color-state-warning-strong)]"
+            >
+              JavaScript is required to run the interactive prompt demo.
+            </p>
+          </noscript>
+
+          <div
+            id="prompt-demo-card"
+            class="flex flex-col gap-5 rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] p-4 shadow-[var(--shadow-raised)] sm:p-6"
+          >
+            <div
+              id="prompt-demo-topbar"
+              class="flex flex-col gap-3 border-b border-[var(--color-border)] pb-4 md:flex-row md:items-center md:justify-between"
+            >
+              <div
+                id="prompt-demo-selectors"
+                class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4"
+              >
+                <div
+                  id="reference-select-group"
+                  class="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-2"
+                >
+                  <label
+                    id="reference-select-label"
+                    for="reference-select"
+                    class="text-[length:var(--text-size-small)] font-bold text-[var(--color-text-primary)]"
+                  >
+                    Reference
+                  </label>
+                  <select
+                    id="reference-select"
+                    name="reference_image"
+                    class="box-border min-h-[44px] w-full cursor-pointer rounded-[var(--radius-control)] border border-[var(--color-border-strong)] bg-[var(--color-surface-warm)] px-3 font-[inherit] text-[length:var(--text-size-small)] font-semibold text-[var(--color-text-primary)] transition-[border-color,box-shadow] duration-150 hover:border-[var(--color-brand-primary)] focus-visible:border-[var(--color-brand-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-primary)] sm:w-auto sm:min-w-[215px]"
+                  >
+                    <option
+                      id="reference-option-alpine"
+                      value="alpine-landscape"
+                      data-id="alpine-landscape"
+                      data-src="assets/images/demo/alpine_landscape.webp"
+                      data-alt="Sunlit rocky alpine mountain peaks rising above a green meadow and pine forest under a clear blue sky"
+                      selected
+                    >
+                      Alpine Landscape
+                    </option>
+                    <option
+                      id="reference-option-himeji"
+                      value="himeji-blossom"
+                      data-id="himeji-blossom"
+                      data-src="assets/images/demo/himeji_blossom.webp"
+                      data-alt="Himeji Castle framed by blooming pink cherry blossoms, a red bridge, and a wooden boat on the moat"
+                    >
+                      Himeji Cherry Blossoms
+                    </option>
+                    <option
+                      id="reference-option-tokyo"
+                      value="tokyo-blossom"
+                      data-id="tokyo-blossom"
+                      data-src="assets/images/demo/tokyo_blossom.jpg"
+                      data-alt="Tokyo city street lined with a dense canopy of white cherry blossoms, traffic lights, and a cyclist"
+                    >
+                      Tokyo Sakura Street
+                    </option>
+                    <option
+                      id="reference-option-fashion"
+                      value="fashion-editorial"
+                      data-id="fashion-editorial"
+                      data-src="assets/images/demo/fashion.webp"
+                      data-alt="Woman in a burgundy wool coat, sunglasses, and black leather gloves holding shopping bags against a modern white facade"
+                    >
+                      Editorial Fashion Portrait
+                    </option>
+                  </select>
+                </div>
+
+                <div
+                  id="model-select-group"
+                  class="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-2"
+                >
+                  <label
+                    id="model-select-label"
+                    for="model-select"
+                    class="text-[length:var(--text-size-small)] font-bold text-[var(--color-text-primary)]"
+                  >
+                    Model
+                  </label>
+                  <select
+                    id="model-select"
+                    name="model_tier"
+                    class="box-border min-h-[44px] w-full cursor-pointer rounded-[var(--radius-control)] border border-[var(--color-border-strong)] bg-[var(--color-surface-warm)] px-3 font-[inherit] text-[length:var(--text-size-small)] font-semibold text-[var(--color-text-primary)] transition-[border-color,box-shadow] duration-150 hover:border-[var(--color-brand-primary)] focus-visible:border-[var(--color-brand-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-primary)] sm:w-auto sm:min-w-[215px]"
+                  >
+                    <option id="model-option-fast" value="fast" selected>
+                      Fast (FLUX.1 Schnell)
+                    </option>
+                    <option id="model-option-quality" value="quality">
+                      High Quality (FLUX.2 Klein)
+                    </option>
+                  </select>
+                </div>
+              </div>
+
+              <output
+                id="similarity-score"
+                aria-live="polite"
+                class="inline-flex min-h-[40px] w-fit shrink-0 items-center rounded-[var(--radius-pill)] border border-[var(--color-border)] bg-[var(--color-brand-primary-subtle)] px-4 font-[var(--font-heading)] text-[length:var(--text-size-small)] font-bold tabular-nums text-[var(--color-brand-primary-strong)]"
+              >
+                Similarity: —%
+              </output>
+            </div>
+
+            <div
+              id="prompt-demo-split-view"
+              class="grid grid-cols-1 gap-4 sm:grid-cols-2"
+            >
+              <figure
+                id="reference-figure"
+                class="m-0 overflow-hidden rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface-warm)]"
+              >
+                <div
+                  id="reference-frame"
+                  class="relative aspect-[4/3] w-full overflow-hidden bg-[var(--color-surface-subtle)]"
+                >
+                  <span
+                    id="reference-badge"
+                    class="absolute top-2.5 left-2.5 z-10 rounded-[var(--radius-pill)] bg-[var(--color-surface)]/90 px-2.5 py-0.5 text-[length:var(--text-size-caption)] font-bold uppercase tracking-[0.08em] text-[var(--color-text-primary)] backdrop-blur-sm"
+                  >
+                    Target
+                  </span>
+                  <img
+                    id="reference-image"
+                    src="assets/images/demo/alpine_landscape.webp"
+                    alt="Sunlit rocky alpine mountain peaks rising above a green meadow and pine forest under a clear blue sky"
+                    width="1200"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                    class="block h-full w-full object-cover"
+                  >
+                </div>
+              </figure>
+
+              <figure
+                id="generated-figure"
+                class="m-0 overflow-hidden rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface-warm)]"
+              >
+                <div
+                  id="generated-box"
+                  data-state="idle"
+                  class="relative aspect-[4/3] w-full overflow-hidden bg-[var(--color-canvas)]"
+                >
+                  <span
+                    id="generated-badge"
+                    class="absolute top-2.5 left-2.5 z-10 rounded-[var(--radius-pill)] bg-[var(--color-surface)]/90 px-2.5 py-0.5 text-[length:var(--text-size-caption)] font-bold uppercase tracking-[0.08em] text-[var(--color-brand-primary-strong)] backdrop-blur-sm"
+                  >
+                    AI Result
+                  </span>
+
+                  <div
+                    id="generated-placeholder"
+                    class="relative z-[1] flex h-full w-full flex-col items-center justify-center p-5 text-center"
+                  >
+                    <p
+                      id="generated-placeholder-text"
+                      class="m-0 font-[var(--font-heading)] text-[length:var(--text-size-small)] font-semibold text-[var(--color-text-secondary)]"
+                    >
+                      Your generated image will appear here
+                    </p>
+                  </div>
+
+                  <img
+                    id="generated-image"
+                    src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+                    alt="AI generated image recreation"
+                    width="940"
+                    height="650"
+                    crossorigin="anonymous"
+                    hidden
+                    class="relative z-[2] block h-full w-full object-cover"
+                  >
+                </div>
+              </figure>
+            </div>
+
+            <form
+              id="prompt-demo-form"
+              method="post"
+              novalidate
+              aria-label="Generate image from prompt"
+              class="flex flex-col gap-2"
+            >
+              <div
+                id="prompt-input-header"
+                class="flex items-baseline justify-between gap-2"
+              >
+                <label
+                  id="prompt-input-label"
+                  for="prompt-input"
+                  class="text-[length:var(--text-size-small)] font-bold text-[var(--color-text-primary)]"
+                >
+                  Your prompt
+                </label>
+                <span
+                  id="char-counter"
+                  aria-live="polite"
+                  class="text-[length:var(--text-size-caption)] font-semibold tabular-nums text-[var(--color-text-muted)]"
+                >
+                  0 / 300
+                </span>
+              </div>
+
+              <div
+                id="prompt-input-row"
+                class="flex flex-col gap-2.5 sm:flex-row sm:items-stretch"
+              >
+                <textarea
+                  id="prompt-input"
+                  name="prompt"
+                  rows="3"
+                  minlength="10"
+                  maxlength="300"
+                  required
+                  aria-required="true"
+                  aria-describedby="error-prompt status-message"
+                  placeholder="Describe lighting, colors, composition, and mood (10–300 chars)..."
+                  class="box-border min-h-[72px] w-full flex-1 resize-none rounded-[var(--radius-control)] border border-[var(--color-border-strong)] bg-[var(--color-surface)] px-3.5 py-2.5 font-[inherit] text-[length:var(--text-size-small)] leading-[var(--line-height-body)] text-[var(--color-text-primary)] transition-[border-color,box-shadow] duration-150 placeholder:text-[var(--color-text-secondary)] hover:border-[var(--color-brand-primary)] focus-visible:border-[var(--color-brand-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-primary)] aria-[invalid=true]:border-[var(--color-brand-secondary)] aria-[invalid=true]:shadow-[0_0_0_2px_var(--color-brand-secondary-subtle)]"
+                ></textarea>
+
+                <button
+                  id="generate-btn"
+                  type="submit"
+                  disabled
+                  class="inline-flex min-h-[52px] w-full shrink-0 cursor-pointer items-center justify-center gap-2 rounded-[var(--radius-control)] border border-transparent bg-[var(--color-brand-primary)] px-6 font-[inherit] text-[length:var(--text-size-body)] font-bold text-[var(--color-text-on-brand)] shadow-[var(--shadow-control)] transition-all duration-150 hover:-translate-y-0.5 hover:bg-[var(--color-brand-primary-strong)] hover:shadow-[var(--shadow-raised)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[var(--color-brand-secondary)] disabled:cursor-not-allowed disabled:opacity-55 disabled:hover:translate-y-0 disabled:hover:bg-[var(--color-brand-primary)] disabled:hover:shadow-[var(--shadow-control)] sm:w-auto"
+                >
+                  <span id="generate-btn-label">Generate</span>
+                  <span id="generate-btn-arrow" aria-hidden="true">↗</span>
+                </button>
+              </div>
+
+              <p
+                id="error-prompt"
+                role="alert"
+                aria-live="polite"
+                hidden
+                class="m-0 text-[length:var(--text-size-small)] font-medium text-[var(--color-brand-secondary-strong)]"
+              ></p>
+
+              <p
+                id="status-message"
+                role="status"
+                aria-live="polite"
+                class="m-0 min-h-[1.25em] text-[length:var(--text-size-caption)] text-[var(--color-text-muted)]"
+              >
+                Enter 10–300 characters to unlock generation.
+              </p>
+            </form>
+          </div>
+        </div>
       </section>
 
       <section
@@ -1363,6 +1662,11 @@
           </h2>
           <a
             class="w-fit text-[length:var(--text-size-small)] text-[var(--color-text-secondary)] no-underline transition-colors duration-150 hover:text-[var(--color-brand-primary-strong)] focus-visible:outline-2 focus-visible:outline-[var(--color-brand-secondary)] focus-visible:outline-offset-[3px] max-[700px]:flex max-[700px]:min-h-11 max-[700px]:items-center"
+            href="#prompt-demo"
+            >Live demo</a
+          >
+          <a
+            class="w-fit text-[length:var(--text-size-small)] text-[var(--color-text-secondary)] no-underline transition-colors duration-150 hover:text-[var(--color-brand-primary-strong)] focus-visible:outline-2 focus-visible:outline-[var(--color-brand-secondary)] focus-visible:outline-offset-[3px] max-[700px]:flex max-[700px]:min-h-11 max-[700px]:items-center"
             href="#how-to-play"
             >How to play</a
           >
@@ -1427,6 +1731,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/typed.js@2.1.0/dist/typed.umd.js"></script>
     <script src="assets/js/typed-inputs.js"></script>
+    <script src="assets/js/prompt-demo.js"></script>
     <script src="assets/js/prompt-gallery.js"></script>
     <script src="assets/js/testimonials-carousel.js"></script>
     <script class="[box-sizing:border-box]">
