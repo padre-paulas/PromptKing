@@ -314,7 +314,12 @@
     max-width: none;
     object-fit: cover;
     object-position: right center;
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 24%, #000 100%);
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      #000 24%,
+      #000 100%
+    );
     mask-image: linear-gradient(to bottom, transparent 0%, #000 24%, #000 100%);
   }
 }
@@ -354,6 +359,69 @@
     content: "";
     pointer-events: none;
   }
+}
+
+/* Animated ambient blur for the Prompt Demo generated output placeholder. */
+@keyframes prompt-demo-blur-drift {
+  0% {
+    transform: translate3d(-12%, -8%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(12%, 10%, 0) scale(1.12);
+  }
+  100% {
+    transform: translate3d(-12%, -8%, 0) scale(1);
+  }
+}
+
+#generated-box::before,
+#generated-box::after {
+  position: absolute;
+  border-radius: 999px;
+  content: "";
+  filter: blur(42px);
+  pointer-events: none;
+  will-change: transform;
+  animation: prompt-demo-blur-drift 9s ease-in-out infinite;
+}
+
+#generated-box::before {
+  top: -15%;
+  left: -10%;
+  width: 68%;
+  height: 68%;
+  background: radial-gradient(
+    circle,
+    rgba(74, 124, 89, 0.34) 0%,
+    rgba(74, 124, 89, 0) 72%
+  );
+}
+
+#generated-box::after {
+  right: -12%;
+  bottom: -18%;
+  width: 64%;
+  height: 64%;
+  background: radial-gradient(
+    circle,
+    rgba(200, 107, 82, 0.28) 0%,
+    rgba(248, 237, 218, 0.36) 45%,
+    rgba(200, 107, 82, 0) 75%
+  );
+  animation-duration: 11s;
+  animation-direction: reverse;
+}
+
+#generated-box[data-state="loading"]::before,
+#generated-box[data-state="loading"]::after {
+  animation-duration: 2.6s;
+  opacity: 1;
+}
+
+#generated-box[data-state="result"]::before,
+#generated-box[data-state="result"]::after,
+#generated-box[data-state="result"] #generated-placeholder {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
