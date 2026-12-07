@@ -2,7 +2,7 @@
   "use strict";
 
   const MIN_PROMPT_LENGTH = 10;
-  const MAX_PROMPT_LENGTH = 150;
+  const MAX_PROMPT_LENGTH = 300;
   const API_ENDPOINT = "/api/generate";
   const REQUEST_TIMEOUT_MS = 25000;
   const CANVAS_SIZE = 32;

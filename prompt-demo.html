@@ -98,7 +98,7 @@
               id="prompt-demo-subtitle"
               class="mt-2 mb-0 max-w-[580px] text-[length:var(--text-size-small)] text-[var(--color-text-secondary)] sm:text-[length:var(--text-size-body)]"
             >
-              Pick a reference image, describe it in up to 150 characters, and
+              Pick a reference image, describe it in up to 300 characters, and
               see how closely your AI result matches the original.
             </p>
           </header>
@@ -285,7 +285,7 @@
                   aria-live="polite"
                   class="text-[length:var(--text-size-caption)] font-semibold tabular-nums text-[var(--color-text-muted)]"
                 >
-                  0 / 150
+                  0 / 300
                 </span>
               </div>
 
@@ -296,14 +296,14 @@
                 <textarea
                   id="prompt-input"
                   name="prompt"
-                  rows="2"
+                  rows="3"
                   minlength="10"
-                  maxlength="150"
+                  maxlength="300"
                   required
                   aria-required="true"
                   aria-describedby="error-prompt status-message"
-                  placeholder="Describe lighting, colors, composition, and mood (10–150 chars)..."
-                  class="box-border min-h-[52px] w-full flex-1 resize-none rounded-[var(--radius-control)] border border-[var(--color-border-strong)] bg-[var(--color-surface)] px-3.5 py-2.5 font-[inherit] text-[length:var(--text-size-small)] leading-[var(--line-height-body)] text-[var(--color-text-primary)] transition-[border-color,box-shadow] duration-150 placeholder:text-[var(--color-text-secondary)] hover:border-[var(--color-brand-primary)] focus-visible:border-[var(--color-brand-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-primary)] aria-[invalid=true]:border-[var(--color-brand-secondary)] aria-[invalid=true]:shadow-[0_0_0_2px_var(--color-brand-secondary-subtle)]"
+                  placeholder="Describe lighting, colors, composition, and mood (10–300 chars)..."
+                  class="box-border min-h-[72px] w-full flex-1 resize-none rounded-[var(--radius-control)] border border-[var(--color-border-strong)] bg-[var(--color-surface)] px-3.5 py-2.5 font-[inherit] text-[length:var(--text-size-small)] leading-[var(--line-height-body)] text-[var(--color-text-primary)] transition-[border-color,box-shadow] duration-150 placeholder:text-[var(--color-text-secondary)] hover:border-[var(--color-brand-primary)] focus-visible:border-[var(--color-brand-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-primary)] aria-[invalid=true]:border-[var(--color-brand-secondary)] aria-[invalid=true]:shadow-[0_0_0_2px_var(--color-brand-secondary-subtle)]"
                 ></textarea>
 
                 <button
@@ -331,7 +331,7 @@
                 aria-live="polite"
                 class="m-0 min-h-[1.25em] text-[length:var(--text-size-caption)] text-[var(--color-text-muted)]"
               >
-                Enter 10–150 characters to unlock generation.
+                Enter 10–300 characters to unlock generation.
               </p>
             </form>
           </div>

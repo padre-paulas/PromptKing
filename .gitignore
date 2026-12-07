@@ -1,8 +1,19 @@
 # Dependencies
 node_modules/
 
+# Environment variables (never commit API keys)
+.env
+.env.local
+.env.*.local
+
+# Local tooling & editor settings
+.vercel
+.vscode/
+
 # Plugins
 plugins/
 
-# macOS
+# macOS system files
 .DS_Store
+._*
+Icon?
