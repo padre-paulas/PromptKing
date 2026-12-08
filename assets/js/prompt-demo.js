@@ -204,10 +204,12 @@
           clearImageTimer = null;
           if (generatedBox.dataset.state !== "result") {
             generatedImage.src = BLANK_IMAGE_SRC;
+            generatedImage.alt = "";
           }
         }, IMAGE_CLEAR_DELAY_MS);
       } else {
         generatedImage.src = BLANK_IMAGE_SRC;
+        generatedImage.alt = "";
       }
     }
   }
