@@ -74,15 +74,15 @@
 }
 
 .tiny-icon--player {
-  background-position: -14px -43px;
+  background-position: -12.5px -42.3px;
 }
 
 .tiny-icon--stopwatch {
-  background-position: -44px -43px;
+  background-position: -42.4px -42.4px;
 }
 
 .tiny-icon--pie {
-  background-position: -73px -43px;
+  background-position: -72.2px -42.4px;
 }
 
 .tiny-icon--crown,
@@ -91,53 +91,54 @@
   width: 17px;
   height: 17px;
   background-image: url("../assets/icons/IconSet_1.1.svg");
-  background-size: 79px 17px;
+  background-size: 76px 16.4px;
 }
 
 .tiny-icon--crown {
-  background-position: 0 0;
+  background-size: 71px 15.4px;
+  background-position: 0 0.9px;
 }
 
 .tiny-icon--star {
-  background-position: -31px 0;
+  background-position: -29.8px 0.4px;
 }
 
 .tiny-icon--trophy {
-  background-position: -62px 0;
+  background-position: -59.3px -0.1px;
 }
 
 .status-weekly .tiny-icon {
   width: 13px;
   height: 13px;
-  background-size: 61px 13px;
+  background-size: 54px 11.7px;
 }
 
 .status-weekly .tiny-icon--crown {
-  background-position: 0 0;
+  background-position: 0 0.7px;
 }
 
 .entry-note .tiny-icon {
   width: 13px;
   height: 13px;
-  background-size: 61px 13px;
+  background-size: 58px 12.5px;
 }
 
 .entry-note .tiny-icon--trophy {
-  background-position: -48px 0;
+  background-position: -45.2px -0.1px;
 }
 
 .card-emblem .tiny-icon {
   width: 21px;
   height: 21px;
-  background-size: 97px 21px;
+  background-size: 94px 20.3px;
 }
 
 .card-emblem .tiny-icon--star {
-  background-position: -39px 0;
+  background-position: -36.9px 0.5px;
 }
 
 .card-emblem .tiny-icon--trophy {
-  background-position: -78px 0;
+  background-position: -73.3px -0.2px;
 }
 
 .step-icon .tiny-icon {
@@ -147,15 +148,15 @@
 }
 
 .step-icon .tiny-icon--player {
-  background-position: -21px -64px;
+  background-position: -19.2px -64.2px;
 }
 
 .step-icon .tiny-icon--stopwatch {
-  background-position: -66px -64px;
+  background-position: -64.3px -64.3px;
 }
 
 .step-icon .tiny-icon--pie {
-  background-position: -110px -64px;
+  background-position: -109.3px -64.3px;
 }
 
 .leaderboard-heading > .tiny-icon {
@@ -163,18 +164,23 @@
   height: 30px;
   border-radius: var(--radius-control);
   background-color: var(--color-accent-reward-subtle);
-  background-size: 73px 16px;
-  background-position: 1px center;
+  background-size: 73px 15.8px;
+  background-position: 6.3px 7.2px;
 }
 
 .join-perks .tiny-icon {
   width: 14px;
   height: 14px;
-  background-size: 65px 14px;
+  background-size: 62px 13.4px;
+}
+
+.join-perks .tiny-icon--crown {
+  background-size: 58px 12.5px;
+  background-position: 0.1px 0.8px;
 }
 
 .join-perks .tiny-icon--star {
-  background-position: -26px 0;
+  background-position: -24.3px 0.4px;
 }
 
 [hidden] {
@@ -184,8 +190,8 @@
 .step-icon .tiny-icon--trophy {
   width: 21px;
   height: 21px;
-  background-size: 97px 21px;
-  background-position: -77px 0;
+  background-size: 94px 20.3px;
+  background-position: -73.3px -0.2px;
 }
 
 .location-section {
