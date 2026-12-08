@@ -19,6 +19,9 @@ const MIME_TYPES = {
   ".webp": "image/webp",
   ".gif": "image/gif",
   ".mp4": "video/mp4",
+  ".vtt": "text/vtt; charset=utf-8",
+  ".txt": "text/plain; charset=utf-8",
+  ".xml": "application/xml; charset=utf-8",
   ".ico": "image/x-icon",
 };
 
@@ -92,6 +95,13 @@ function attachVercelResHelpers(res) {
   return res;
 }
 
+function getCacheControl(pathname) {
+  if (pathname.startsWith("/assets/") || pathname.startsWith("/css/")) {
+    return "public, max-age=31536000, immutable";
+  }
+  return "no-cache";
+}
+
 const server = http.createServer(async (req, res) => {
   const parsedUrl = new URL(
     req.url || "/",
@@ -138,6 +148,7 @@ const server = http.createServer(async (req, res) => {
 
     const ext = path.extname(resolvedPath).toLowerCase();
     const contentType = MIME_TYPES[ext] || "application/octet-stream";
+    const cacheControl = getCacheControl(pathname);
     const fileSize = stats.size;
     const rangeHeader = req.headers.range;
 
@@ -178,6 +189,7 @@ const server = http.createServer(async (req, res) => {
         "Content-Length": chunkSize,
         "Content-Range": `bytes ${start}-${end}/${fileSize}`,
         "Accept-Ranges": "bytes",
+        "Cache-Control": cacheControl,
       });
 
       if (req.method === "HEAD") {
@@ -195,6 +207,7 @@ const server = http.createServer(async (req, res) => {
       "Content-Type": contentType,
       "Content-Length": fileSize,
       "Accept-Ranges": "bytes",
+      "Cache-Control": cacheControl,
     });
 
     if (req.method === "HEAD") {

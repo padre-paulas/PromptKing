@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#faf7f0" />
+    <meta name="robots" content="noindex, follow" />
     <meta
       name="description"
       content="Interactive Image Recreation via AI Prompting demo widget for Prompt King."
@@ -20,8 +21,8 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
     />
-    <link rel="stylesheet" href="css/tailwind.css?v=prompt-demo-v5" />
-    <link rel="stylesheet" href="css/styles.css?v=prompt-demo-v6" />
+    <link rel="stylesheet" href="css/tailwind.css?v=perf-v1" />
+    <link rel="stylesheet" href="css/styles.css?v=perf-v1" />
   </head>
   <body
     id="prompt-demo-page-body"
@@ -46,11 +47,11 @@
             id="prompt-demo-preview-logo"
             src="assets/icons/PromptKingLogo_1.svg"
             alt=""
-            width="24"
-            height="36"
+            width="19"
+            height="30"
             class="block h-[25px] w-[16px] object-contain sm:h-[30px] sm:w-[19px]"
           />
-          <span id="prompt-demo-preview-brand-name">prompt king</span>
+          <span id="prompt-demo-preview-brand-name">Prompt King</span>
         </a>
         <a
           id="prompt-demo-preview-back-link"
@@ -141,7 +142,7 @@
                   <select
                     id="reference-select"
                     name="reference_image"
-                    class="box-border min-h-[44px] w-full cursor-pointer rounded-[var(--radius-control)] border border-[var(--color-border-strong)] bg-[var(--color-surface-warm)] px-3 font-[inherit] text-[length:var(--text-size-small)] font-semibold text-[var(--color-text-primary)] transition-[border-color,box-shadow] duration-150 hover:border-[var(--color-brand-primary)] focus-visible:border-[var(--color-brand-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-primary)] sm:w-auto sm:min-w-[215px]"
+                    class="box-border min-h-[44px] w-full cursor-pointer rounded-[var(--radius-control)] border border-[var(--color-border-control)] bg-[var(--color-surface-warm)] px-3 font-[inherit] text-[length:var(--text-size-small)] font-semibold text-[var(--color-text-primary)] transition-[border-color,box-shadow] duration-150 hover:border-[var(--color-brand-primary)] focus-visible:border-[var(--color-brand-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-primary)] sm:w-auto sm:min-w-[215px]"
                   >
                     <option
                       id="reference-option-alpine"
@@ -166,7 +167,7 @@
                       id="reference-option-tokyo"
                       value="tokyo-blossom"
                       data-id="tokyo-blossom"
-                      data-src="assets/images/demo/tokyo_blossom.jpg"
+                      data-src="assets/images/demo/tokyo_blossom.webp"
                       data-alt="Tokyo city street lined with a dense canopy of white cherry blossoms, traffic lights, and a cyclist"
                     >
                       Tokyo Sakura Street
@@ -197,7 +198,7 @@
                   <select
                     id="model-select"
                     name="model_tier"
-                    class="box-border min-h-[44px] w-full cursor-pointer rounded-[var(--radius-control)] border border-[var(--color-border-strong)] bg-[var(--color-surface-warm)] px-3 font-[inherit] text-[length:var(--text-size-small)] font-semibold text-[var(--color-text-primary)] transition-[border-color,box-shadow] duration-150 hover:border-[var(--color-brand-primary)] focus-visible:border-[var(--color-brand-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-primary)] sm:w-auto sm:min-w-[215px]"
+                    class="box-border min-h-[44px] w-full cursor-pointer rounded-[var(--radius-control)] border border-[var(--color-border-control)] bg-[var(--color-surface-warm)] px-3 font-[inherit] text-[length:var(--text-size-small)] font-semibold text-[var(--color-text-primary)] transition-[border-color,box-shadow] duration-150 hover:border-[var(--color-brand-primary)] focus-visible:border-[var(--color-brand-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-primary)] sm:w-auto sm:min-w-[215px]"
                   >
                     <option id="model-option-fast" value="fast" selected>
                       Fast (FLUX.1 Schnell)
@@ -211,7 +212,6 @@
 
               <output
                 id="similarity-score"
-                aria-live="polite"
                 class="inline-flex min-h-[40px] w-fit shrink-0 items-center rounded-[var(--radius-pill)] border border-[var(--color-border)] bg-[var(--color-brand-primary-subtle)] px-4 font-[var(--font-heading)] text-[length:var(--text-size-small)] font-bold tabular-nums text-[var(--color-brand-primary-strong)]"
               >
                 Similarity: —%
@@ -281,9 +281,9 @@
                   <img
                     id="generated-image"
                     src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
-                    alt="AI generated image recreation"
-                    width="940"
-                    height="650"
+                    alt=""
+                    width="1024"
+                    height="768"
                     crossorigin="anonymous"
                     aria-hidden="true"
                     class="absolute inset-0 z-[2] block h-full w-full object-cover"
@@ -313,7 +313,6 @@
                 </label>
                 <span
                   id="char-counter"
-                  aria-live="polite"
                   class="text-[length:var(--text-size-caption)] font-semibold tabular-nums text-[var(--color-text-muted)]"
                 >
                   0 / 300
@@ -331,10 +330,9 @@
                   minlength="10"
                   maxlength="300"
                   required
-                  aria-required="true"
                   aria-describedby="error-prompt status-message"
                   placeholder="Describe lighting, colors, composition, and mood (10–300 chars)..."
-                  class="box-border min-h-[72px] w-full flex-1 resize-none rounded-[var(--radius-control)] border border-[var(--color-border-strong)] bg-[var(--color-surface)] px-3.5 py-2.5 font-[inherit] text-[length:var(--text-size-small)] leading-[var(--line-height-body)] text-[var(--color-text-primary)] transition-[border-color,box-shadow] duration-150 placeholder:text-[var(--color-text-secondary)] hover:border-[var(--color-brand-primary)] focus-visible:border-[var(--color-brand-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-primary)] aria-[invalid=true]:border-[var(--color-brand-secondary)] aria-[invalid=true]:shadow-[0_0_0_2px_var(--color-brand-secondary-subtle)]"
+                  class="box-border min-h-[72px] w-full flex-1 resize-none rounded-[var(--radius-control)] border border-[var(--color-border-control)] bg-[var(--color-surface)] px-3.5 py-2.5 font-[inherit] text-[length:var(--text-size-small)] leading-[var(--line-height-body)] text-[var(--color-text-primary)] transition-[border-color,box-shadow] duration-150 placeholder:text-[var(--color-text-secondary)] hover:border-[var(--color-brand-primary)] focus-visible:border-[var(--color-brand-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-primary)] aria-[invalid=true]:border-[var(--color-brand-secondary)] aria-[invalid=true]:shadow-[0_0_0_2px_var(--color-brand-secondary-subtle)]"
                 ></textarea>
 
                 <button
@@ -350,7 +348,6 @@
 
               <p
                 id="error-prompt"
-                role="alert"
                 aria-live="polite"
                 hidden
                 class="m-0 text-[length:var(--text-size-small)] font-medium text-[var(--color-brand-secondary-strong)]"
@@ -359,7 +356,6 @@
               <p
                 id="status-message"
                 role="status"
-                aria-live="polite"
                 class="m-0 min-h-[1.25em] text-[length:var(--text-size-caption)] text-[var(--color-text-muted)]"
               >
                 Enter 10–300 characters to unlock generation.
@@ -373,6 +369,6 @@
            =================================================================== -->
     </main>
 
-    <script src="assets/js/prompt-demo.js"></script>
+    <script src="assets/js/prompt-demo.js?v=perf-v2" defer></script>
   </body>
 </html>
