@@ -567,6 +567,16 @@
       }
 
       if (!response.ok) {
+        const errorPayload = await response.json().catch(() => null);
+        const serverMessage =
+          errorPayload && typeof errorPayload.error === "string"
+            ? errorPayload.error.trim()
+            : "";
+
+        if (serverMessage) {
+          throw new Error(serverMessage);
+        }
+
         if (response.status === 429) {
           throw new Error(
             "Rate limit exceeded (HTTP 429). Please wait a moment and try again.",

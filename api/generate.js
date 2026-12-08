@@ -329,9 +329,15 @@ module.exports = async function handler(req, res) {
         : null;
 
       if (upstreamResponse.status === 429) {
+        const providerMsg = errorData?.errors?.[0]?.message;
+        const retryAfter = upstreamResponse.headers.get("retry-after");
+        if (retryAfter) {
+          res.setHeader("Retry-After", retryAfter);
+        }
         return res.status(429).json({
           error:
-            "Cloudflare Workers AI daily free limit reached. Please try again later.",
+            providerMsg ||
+            "Cloudflare Workers AI rate limit reached. Wait a moment and try again.",
         });
       }
 
