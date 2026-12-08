@@ -474,6 +474,15 @@
   }
 }
 
+/* Prevent iOS Safari auto-zoom on input focus without disabling pinch-to-zoom. */
+@media (hover: none) and (pointer: coarse), (max-width: 767px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
