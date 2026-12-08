@@ -65,9 +65,20 @@
   let clearImageTimer = null;
 
   function countCharacters(value) {
-    return segmenter
-      ? Array.from(segmenter.segment(value)).length
-      : Array.from(value).length;
+    if (!value) return 0;
+
+    let count = 0;
+    if (segmenter) {
+      for (const _ of segmenter.segment(value)) {
+        count += 1;
+      }
+      return count;
+    }
+
+    for (const _ of value) {
+      count += 1;
+    }
+    return count;
   }
 
   function isSafeImageSrc(src) {
@@ -201,7 +212,7 @@
     }
   }
 
-  function validatePrompt(rawValue) {
+  function validatePrompt(rawValue, precomputedRawLength) {
     if (typeof rawValue !== "string") {
       return {
         valid: false,
@@ -212,7 +223,10 @@
     }
 
     const trimmed = rawValue.trim();
-    const length = countCharacters(trimmed);
+    const length =
+      trimmed === rawValue && typeof precomputedRawLength === "number"
+        ? precomputedRawLength
+        : countCharacters(trimmed);
 
     if (length === 0) {
       return {
@@ -254,7 +268,7 @@
     const rawLength = countCharacters(promptInput.value);
     charCounter.textContent = `${rawLength} / ${MAX_PROMPT_LENGTH}`;
 
-    const validation = validatePrompt(promptInput.value);
+    const validation = validatePrompt(promptInput.value, rawLength);
     const shouldDisable = isGenerating || !validation.valid;
     generateBtn.disabled = shouldDisable;
     generateBtn.setAttribute("aria-disabled", String(shouldDisable));

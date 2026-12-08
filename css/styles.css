@@ -1,5 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap");
-
 :root {
   color-scheme: light;
 
@@ -7,13 +5,13 @@
   --color-surface: #ffffff;
   --color-surface-subtle: #f2ede3;
   --color-text-primary: #2c241e;
-  --color-text-secondary: #7a6c5d;
-  --color-text-muted: #71685c;
+  --color-text-secondary: #66594c;
+  --color-text-muted: #635a4f;
   --color-text-on-brand: var(--color-surface);
   --color-border: #e8e0d4;
   --color-border-strong: #d4c8b8;
   --color-surface-warm: #f8f5ef;
-  --color-brand-primary: #4a7c59;
+  --color-brand-primary: #427050;
   --color-brand-primary-strong: #355c43;
   --color-brand-primary-subtle: #e5eee5;
   --color-brand-secondary: #c86b52;
@@ -69,7 +67,7 @@
   width: 17px;
   height: 17px;
   flex: 0 0 auto;
-  background-image: url("../assets/icons/IconSet_2.png");
+  background-image: url("../assets/icons/IconSet_2.webp");
   background-repeat: no-repeat;
   background-size: 102px 102px;
 }
