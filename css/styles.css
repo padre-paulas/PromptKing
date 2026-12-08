@@ -10,17 +10,18 @@
   --color-text-on-brand: var(--color-surface);
   --color-border: #e8e0d4;
   --color-border-strong: #d4c8b8;
+  --color-border-control: #948675;
   --color-surface-warm: #f8f5ef;
   --color-brand-primary: #427050;
   --color-brand-primary-strong: #355c43;
   --color-brand-primary-subtle: #e5eee5;
-  --color-brand-secondary: #c86b52;
+  --color-brand-secondary: #a94b33;
   --color-brand-secondary-strong: #8e3b2b;
   --color-brand-secondary-subtle: #f6e8e1;
   --color-accent-reward-subtle: #f8edda;
-  --color-state-warning: #ed6c02;
+  --color-state-warning: #c95a00;
   --color-state-warning-strong: #8a4b00;
-  --color-selection: #d8e5d8;
+  --color-selection: #dde9dd;
 
   --font-heading: "Space Grotesk", Inter, sans-serif;
   --font-body: Inter, system-ui, -apple-system, sans-serif;

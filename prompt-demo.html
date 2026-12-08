@@ -141,7 +141,7 @@
                   <select
                     id="reference-select"
                     name="reference_image"
-                    class="box-border min-h-[44px] w-full cursor-pointer rounded-[var(--radius-control)] border border-[var(--color-border-strong)] bg-[var(--color-surface-warm)] px-3 font-[inherit] text-[length:var(--text-size-small)] font-semibold text-[var(--color-text-primary)] transition-[border-color,box-shadow] duration-150 hover:border-[var(--color-brand-primary)] focus-visible:border-[var(--color-brand-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-primary)] sm:w-auto sm:min-w-[215px]"
+                    class="box-border min-h-[44px] w-full cursor-pointer rounded-[var(--radius-control)] border border-[var(--color-border-control)] bg-[var(--color-surface-warm)] px-3 font-[inherit] text-[length:var(--text-size-small)] font-semibold text-[var(--color-text-primary)] transition-[border-color,box-shadow] duration-150 hover:border-[var(--color-brand-primary)] focus-visible:border-[var(--color-brand-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-primary)] sm:w-auto sm:min-w-[215px]"
                   >
                     <option
                       id="reference-option-alpine"
@@ -197,7 +197,7 @@
                   <select
                     id="model-select"
                     name="model_tier"
-                    class="box-border min-h-[44px] w-full cursor-pointer rounded-[var(--radius-control)] border border-[var(--color-border-strong)] bg-[var(--color-surface-warm)] px-3 font-[inherit] text-[length:var(--text-size-small)] font-semibold text-[var(--color-text-primary)] transition-[border-color,box-shadow] duration-150 hover:border-[var(--color-brand-primary)] focus-visible:border-[var(--color-brand-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-primary)] sm:w-auto sm:min-w-[215px]"
+                    class="box-border min-h-[44px] w-full cursor-pointer rounded-[var(--radius-control)] border border-[var(--color-border-control)] bg-[var(--color-surface-warm)] px-3 font-[inherit] text-[length:var(--text-size-small)] font-semibold text-[var(--color-text-primary)] transition-[border-color,box-shadow] duration-150 hover:border-[var(--color-brand-primary)] focus-visible:border-[var(--color-brand-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-primary)] sm:w-auto sm:min-w-[215px]"
                   >
                     <option id="model-option-fast" value="fast" selected>
                       Fast (FLUX.1 Schnell)
@@ -211,7 +211,6 @@
 
               <output
                 id="similarity-score"
-                aria-live="polite"
                 class="inline-flex min-h-[40px] w-fit shrink-0 items-center rounded-[var(--radius-pill)] border border-[var(--color-border)] bg-[var(--color-brand-primary-subtle)] px-4 font-[var(--font-heading)] text-[length:var(--text-size-small)] font-bold tabular-nums text-[var(--color-brand-primary-strong)]"
               >
                 Similarity: —%
@@ -313,7 +312,6 @@
                 </label>
                 <span
                   id="char-counter"
-                  aria-live="polite"
                   class="text-[length:var(--text-size-caption)] font-semibold tabular-nums text-[var(--color-text-muted)]"
                 >
                   0 / 300
@@ -331,10 +329,9 @@
                   minlength="10"
                   maxlength="300"
                   required
-                  aria-required="true"
                   aria-describedby="error-prompt status-message"
                   placeholder="Describe lighting, colors, composition, and mood (10–300 chars)..."
-                  class="box-border min-h-[72px] w-full flex-1 resize-none rounded-[var(--radius-control)] border border-[var(--color-border-strong)] bg-[var(--color-surface)] px-3.5 py-2.5 font-[inherit] text-[length:var(--text-size-small)] leading-[var(--line-height-body)] text-[var(--color-text-primary)] transition-[border-color,box-shadow] duration-150 placeholder:text-[var(--color-text-secondary)] hover:border-[var(--color-brand-primary)] focus-visible:border-[var(--color-brand-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-primary)] aria-[invalid=true]:border-[var(--color-brand-secondary)] aria-[invalid=true]:shadow-[0_0_0_2px_var(--color-brand-secondary-subtle)]"
+                  class="box-border min-h-[72px] w-full flex-1 resize-none rounded-[var(--radius-control)] border border-[var(--color-border-control)] bg-[var(--color-surface)] px-3.5 py-2.5 font-[inherit] text-[length:var(--text-size-small)] leading-[var(--line-height-body)] text-[var(--color-text-primary)] transition-[border-color,box-shadow] duration-150 placeholder:text-[var(--color-text-secondary)] hover:border-[var(--color-brand-primary)] focus-visible:border-[var(--color-brand-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-primary)] aria-[invalid=true]:border-[var(--color-brand-secondary)] aria-[invalid=true]:shadow-[0_0_0_2px_var(--color-brand-secondary-subtle)]"
                 ></textarea>
 
                 <button
@@ -350,7 +347,6 @@
 
               <p
                 id="error-prompt"
-                role="alert"
                 aria-live="polite"
                 hidden
                 class="m-0 text-[length:var(--text-size-small)] font-medium text-[var(--color-brand-secondary-strong)]"
@@ -359,7 +355,6 @@
               <p
                 id="status-message"
                 role="status"
-                aria-live="polite"
                 class="m-0 min-h-[1.25em] text-[length:var(--text-size-caption)] text-[var(--color-text-muted)]"
               >
                 Enter 10–300 characters to unlock generation.
