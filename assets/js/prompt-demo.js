@@ -9,6 +9,9 @@
   const CANVAS_HEIGHT = 24;
   const SEMANTIC_WEIGHT = 0.75;
   const VISUAL_WEIGHT = 0.25;
+  const BLANK_IMAGE_SRC =
+    "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+  const IMAGE_CLEAR_DELAY_MS = 320;
 
   const referenceSelect = document.querySelector("#reference-select");
   const modelSelect = document.querySelector("#model-select");
@@ -52,6 +55,7 @@
   let activeController = null;
   let requestSequence = 0;
   let hasUserTyped = false;
+  let clearImageTimer = null;
 
   function countCharacters(value) {
     return segmenter
@@ -108,20 +112,36 @@
   }
 
   function setGeneratedBoxState(state) {
+    if (clearImageTimer !== null) {
+      window.clearTimeout(clearImageTimer);
+      clearImageTimer = null;
+    }
+
+    const wasShowingResult = generatedBox.dataset.state === "result";
+    const isWaitingOrLoading = state === "idle" || state === "loading";
+
     generatedBox.dataset.state = state;
     generatedBox.setAttribute("aria-busy", String(state === "loading"));
-
-    const isWaitingOrLoading = state === "idle" || state === "loading";
     generatedBox.classList.toggle("is-idle", state === "idle");
     generatedBox.classList.toggle("is-loading", state === "loading");
     generatedBox.classList.toggle("has-result", state === "result");
     generatedBox.classList.toggle("animate-pulse", state === "loading");
 
+    generatedImage.hidden = false;
+    generatedImage.setAttribute("aria-hidden", String(isWaitingOrLoading));
+
     if (isWaitingOrLoading) {
-      generatedImage.hidden = true;
-      generatedImage.removeAttribute("src");
-    } else {
-      generatedImage.hidden = false;
+      if (wasShowingResult) {
+        // Keep pixels visible during the fade-out & collapse transition, then clear.
+        clearImageTimer = window.setTimeout(() => {
+          clearImageTimer = null;
+          if (generatedBox.dataset.state !== "result") {
+            generatedImage.src = BLANK_IMAGE_SRC;
+          }
+        }, IMAGE_CLEAR_DELAY_MS);
+      } else {
+        generatedImage.src = BLANK_IMAGE_SRC;
+      }
     }
   }
 
@@ -256,6 +276,11 @@
       if (!isSafeImageSrc(src)) {
         reject(new Error("Received an invalid or unsafe image URL."));
         return;
+      }
+
+      if (imgElement === generatedImage && clearImageTimer !== null) {
+        window.clearTimeout(clearImageTimer);
+        clearImageTimer = null;
       }
 
       const handleLoad = () => {
