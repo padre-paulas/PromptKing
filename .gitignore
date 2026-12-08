@@ -8,6 +8,7 @@ node_modules/
 
 # Local tooling & editor settings
 .vercel
+.netlify
 .vscode/
 
 # Plugins
