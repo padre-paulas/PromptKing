@@ -12,6 +12,7 @@
   const BLANK_IMAGE_SRC =
     "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
   const IMAGE_CLEAR_DELAY_MS = 320;
+  const IMAGE_REVEAL_MS = 460;
 
   const referenceSelect = document.querySelector("#reference-select");
   const modelSelect = document.querySelector("#model-select");
@@ -25,6 +26,8 @@
   const promptInput = document.querySelector("#prompt-input");
   const charCounter = document.querySelector("#char-counter");
   const generateBtn = document.querySelector("#generate-btn");
+  const generateBtnLabel = document.querySelector("#generate-btn-label");
+  const generateBtnArrow = document.querySelector("#generate-btn-arrow");
   const similarityScore = document.querySelector("#similarity-score");
   const errorPrompt = document.querySelector("#error-prompt");
   const statusMessage = document.querySelector("#status-message");
@@ -113,6 +116,45 @@
 
     const safeScore = Math.round(Math.max(0, Math.min(100, numericScore)));
     similarityScore.textContent = `Similarity: ${safeScore}%`;
+  }
+
+  function setGenerateButtonLoading(loading) {
+    generateBtn.dataset.loading = String(loading);
+    generateBtn.setAttribute("aria-busy", String(loading));
+    generateBtn.setAttribute(
+      "aria-disabled",
+      String(loading || generateBtn.disabled),
+    );
+
+    if (loading) {
+      generateBtn.disabled = true;
+    }
+
+    if (generateBtnLabel) {
+      generateBtnLabel.textContent = loading ? "Generating..." : "Generate";
+    }
+
+    if (generateBtnArrow) {
+      generateBtnArrow.hidden = loading;
+    }
+  }
+
+  function waitForImageShown(expectedRequestId) {
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    return new Promise((resolve) => {
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(() => {
+          if (reducedMotion || expectedRequestId !== requestSequence) {
+            resolve();
+            return;
+          }
+          window.setTimeout(resolve, IMAGE_REVEAL_MS);
+        });
+      });
+    });
   }
 
   function setGeneratedBoxState(state) {
@@ -213,7 +255,9 @@
     charCounter.textContent = `${rawLength} / ${MAX_PROMPT_LENGTH}`;
 
     const validation = validatePrompt(promptInput.value);
-    generateBtn.disabled = isGenerating || !validation.valid;
+    const shouldDisable = isGenerating || !validation.valid;
+    generateBtn.disabled = shouldDisable;
+    generateBtn.setAttribute("aria-disabled", String(shouldDisable));
 
     if (showInlineValidation) {
       if (!validation.valid) {
@@ -427,6 +471,7 @@
 
     requestSequence += 1;
     isGenerating = false;
+    setGenerateButtonLoading(false);
 
     const selected = getSelectedReference();
     if (!selected || !isSafeImageSrc(selected.src)) {
@@ -489,7 +534,7 @@
       modelSelect && modelSelect.value === "quality" ? "quality" : "fast";
 
     isGenerating = true;
-    generateBtn.disabled = true;
+    setGenerateButtonLoading(true);
     if (document.activeElement === promptInput) {
       promptInput.blur();
     }
@@ -564,6 +609,10 @@
         ),
       ]);
 
+      if (typeof generatedImage.decode === "function") {
+        await generatedImage.decode().catch(() => {});
+      }
+
       if (currentRequestId !== requestSequence) {
         return;
       }
@@ -598,6 +647,8 @@
           `Generation complete. Visual similarity: ${visualSimilarity}%.`,
         );
       }
+
+      await waitForImageShown(currentRequestId);
     } catch (error) {
       if (currentRequestId !== requestSequence) {
         return;
@@ -632,6 +683,7 @@
       if (currentRequestId === requestSequence) {
         isGenerating = false;
         activeController = null;
+        setGenerateButtonLoading(false);
         updateCounterAndControls(false);
       }
     }

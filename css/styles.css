@@ -460,6 +460,15 @@
     filter 420ms ease 70ms;
 }
 
+#generate-btn[data-loading="true"] {
+  background: var(--color-border-strong) !important;
+  color: var(--color-text-secondary) !important;
+  box-shadow: none !important;
+  cursor: not-allowed !important;
+  pointer-events: none;
+  opacity: 0.8;
+}
+
 /* Mobile-only smart 3-stage box: hidden when idle (0px), compact pill while loading, full 4:3 on result */
 @media (max-width: 639px) {
   #prompt-demo-split-view {
