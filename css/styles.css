@@ -159,7 +159,7 @@
   background-position: -110px -64px;
 }
 
-.leaderboard-heading > .tiny-icon {
+.leaderboard-heading>.tiny-icon {
   width: 30px;
   height: 30px;
   border-radius: var(--radius-control);
@@ -191,10 +191,8 @@
 
 .location-section {
   box-sizing: border-box;
-  width: min(
-    var(--container-max-width),
-    calc(100% - var(--container-gutter) * 2)
-  );
+  width: min(var(--container-max-width),
+      calc(100% - var(--container-gutter) * 2));
   margin-inline: auto;
   padding-block: var(--space-section);
 }
@@ -244,18 +242,16 @@
   }
 
   /* Fade the mobile image in from the canvas color at its top edge. */
-  main#home > section.hero > .hero-art-frame::before {
+  main#home>section.hero>.hero-art-frame::before {
     position: absolute;
     z-index: 1;
     inset: 0 0 auto;
     height: 30%;
-    background: linear-gradient(
-      to bottom,
-      var(--color-canvas) 0%,
-      rgba(249, 246, 240, 0.72) 18%,
-      rgba(249, 246, 240, 0.28) 52%,
-      transparent 100%
-    );
+    background: linear-gradient(to bottom,
+        var(--color-canvas) 0%,
+        rgba(249, 246, 240, 0.72) 18%,
+        rgba(249, 246, 240, 0.28) 52%,
+        transparent 100%);
     content: "";
     pointer-events: none;
   }
@@ -269,34 +265,34 @@
 
 /* Stack the tablet portrait hero like mobile while keeping its art full-bleed. */
 @media (orientation: portrait) and (min-width: 701px) and (max-width: 1100px) {
-  main#home > section.hero {
+  main#home>section.hero {
     min-height: 0;
     flex-direction: column;
     align-items: stretch;
     padding-block: 40px 0;
   }
 
-  main#home > section.hero > .hero-content {
+  main#home>section.hero>.hero-content {
     width: min(100% - 48px, 760px);
     margin-inline: auto;
   }
 
-  main#home > section.hero .hero-copy {
+  main#home>section.hero .hero-copy {
     max-width: 760px;
   }
 
-  main#home > section.hero h1 {
+  main#home>section.hero h1 {
     margin-bottom: 18px;
     font-size: clamp(52px, 8vw, 72px);
   }
 
-  main#home > section.hero .hero-description {
+  main#home>section.hero .hero-description {
     max-width: 560px;
     margin-bottom: 22px;
     font-size: var(--text-size-body);
   }
 
-  main#home > section.hero > .hero-art-frame {
+  main#home>section.hero>.hero-art-frame {
     position: relative;
     inset: auto;
     width: 100%;
@@ -306,7 +302,7 @@
     margin-top: 28px;
   }
 
-  main#home > section.hero > .hero-art-frame > .hero-art {
+  main#home>section.hero>.hero-art-frame>.hero-art {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -314,48 +310,44 @@
     max-width: none;
     object-fit: cover;
     object-position: right center;
-    -webkit-mask-image: linear-gradient(
-      to bottom,
-      transparent 0%,
-      #000 24%,
-      #000 100%
-    );
+    -webkit-mask-image: linear-gradient(to bottom,
+        transparent 0%,
+        #000 24%,
+        #000 100%);
     mask-image: linear-gradient(to bottom, transparent 0%, #000 24%, #000 100%);
   }
 }
 
 /* Preserve the entire illustration in landscape tablet viewports. */
 @media (orientation: landscape) and (min-width: 701px) and (max-width: 1920px) {
-  main#home > section.hero {
+  main#home>section.hero {
     height: 56.25vw;
     max-height: calc(100svh - 68px);
     min-height: 0;
     padding-block: 0;
   }
 
-  main#home > section.hero > .hero-art-frame > .hero-art {
+  main#home>section.hero>.hero-art-frame>.hero-art {
     object-fit: contain;
     object-position: right top;
   }
 
-  main#home > section#tournaments {
+  main#home>section#tournaments {
     padding-top: clamp(32px, 4vw, 56px);
   }
 }
 
 /* Restore the soft image-to-canvas blend on desktop only. */
 @media (orientation: landscape) and (min-width: 1441px) {
-  main#home > section.hero > .hero-art-frame::after {
+  main#home>section.hero>.hero-art-frame::after {
     position: absolute;
     z-index: 1;
     inset: 0;
-    background: linear-gradient(
-      to right,
-      var(--color-canvas) 0%,
-      rgba(249, 246, 240, 0.94) 10%,
-      rgba(249, 246, 240, 0.55) 22%,
-      transparent 42%
-    );
+    background: linear-gradient(to right,
+        var(--color-canvas) 0%,
+        rgba(249, 246, 240, 0.94) 10%,
+        rgba(249, 246, 240, 0.55) 22%,
+        transparent 42%);
     content: "";
     pointer-events: none;
   }
@@ -366,9 +358,11 @@
   0% {
     transform: translate3d(-12%, -8%, 0) scale(1);
   }
+
   50% {
     transform: translate3d(12%, 10%, 0) scale(1.12);
   }
+
   100% {
     transform: translate3d(-12%, -8%, 0) scale(1);
   }
@@ -391,11 +385,9 @@
   left: -10%;
   width: 68%;
   height: 68%;
-  background: radial-gradient(
-    circle,
-    rgba(74, 124, 89, 0.34) 0%,
-    rgba(74, 124, 89, 0) 72%
-  );
+  background: radial-gradient(circle,
+      rgba(74, 124, 89, 0.34) 0%,
+      rgba(74, 124, 89, 0) 72%);
 }
 
 #generated-box::after {
@@ -403,12 +395,10 @@
   bottom: -18%;
   width: 64%;
   height: 64%;
-  background: radial-gradient(
-    circle,
-    rgba(200, 107, 82, 0.28) 0%,
-    rgba(248, 237, 218, 0.36) 45%,
-    rgba(200, 107, 82, 0) 75%
-  );
+  background: radial-gradient(circle,
+      rgba(200, 107, 82, 0.28) 0%,
+      rgba(248, 237, 218, 0.36) 45%,
+      rgba(200, 107, 82, 0) 75%);
   animation-duration: 11s;
   animation-direction: reverse;
 }
@@ -460,22 +450,56 @@
     filter 420ms ease 70ms;
 }
 
-/* Mobile-only compact empty state with smooth expand/collapse to 4:3 */
+/* Mobile-only smart 3-stage box: hidden when idle (0px), compact pill while loading, full 4:3 on result */
 @media (max-width: 639px) {
+  #prompt-demo-split-view {
+    gap: 0 !important;
+  }
+
+  #generated-figure {
+    margin-top: 0;
+    border-width: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      margin-top 380ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 280ms ease,
+      border-color 280ms ease;
+  }
+
+  #generated-figure[data-state="loading"],
+  #generated-figure[data-state="result"] {
+    margin-top: 14px;
+    border-width: 1px;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
   #generated-box {
     aspect-ratio: auto !important;
     height: 0;
-    padding-bottom: 28%;
+    padding-bottom: 0;
     transition: padding-bottom 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  #generated-box[data-state="loading"] {
+    padding-bottom: 26%;
   }
 
   #generated-box[data-state="result"] {
     padding-bottom: 75%;
   }
+
+  #prompt-input {
+    min-height: 56px !important;
+    padding-block: 8px !important;
+  }
 }
 
 /* Prevent iOS Safari auto-zoom on input focus without disabling pinch-to-zoom. */
-@media (hover: none) and (pointer: coarse), (max-width: 767px) {
+@media (hover: none) and (pointer: coarse),
+(max-width: 767px) {
+
   input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
   textarea,
   select {
@@ -484,6 +508,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {

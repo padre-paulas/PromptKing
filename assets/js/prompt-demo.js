@@ -16,7 +16,11 @@
   const referenceSelect = document.querySelector("#reference-select");
   const modelSelect = document.querySelector("#model-select");
   const referenceImage = document.querySelector("#reference-image");
+  const generatedFigure = document.querySelector("#generated-figure");
   const generatedBox = document.querySelector("#generated-box");
+  const generatedPlaceholderText = document.querySelector(
+    "#generated-placeholder-text",
+  );
   const generatedImage = document.querySelector("#generated-image");
   const promptInput = document.querySelector("#prompt-input");
   const charCounter = document.querySelector("#char-counter");
@@ -121,11 +125,21 @@
     const isWaitingOrLoading = state === "idle" || state === "loading";
 
     generatedBox.dataset.state = state;
+    if (generatedFigure) {
+      generatedFigure.dataset.state = state;
+    }
     generatedBox.setAttribute("aria-busy", String(state === "loading"));
     generatedBox.classList.toggle("is-idle", state === "idle");
     generatedBox.classList.toggle("is-loading", state === "loading");
     generatedBox.classList.toggle("has-result", state === "result");
     generatedBox.classList.toggle("animate-pulse", state === "loading");
+
+    if (generatedPlaceholderText) {
+      generatedPlaceholderText.textContent =
+        state === "loading"
+          ? "Generating your recreation..."
+          : "Your generated image will appear here";
+    }
 
     generatedImage.hidden = false;
     generatedImage.setAttribute("aria-hidden", String(isWaitingOrLoading));
@@ -476,6 +490,9 @@
 
     isGenerating = true;
     generateBtn.disabled = true;
+    if (document.activeElement === promptInput) {
+      promptInput.blur();
+    }
     setError("", false);
     setSimilarityDisplay(null);
     setGeneratedBoxState("loading");
