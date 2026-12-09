@@ -210,12 +210,31 @@ async function computeSemanticScore(
   }
 }
 
+function sendUserError(res, status, code, message, devDetail) {
+  if (devDetail) {
+    console.error(`[api/generate] ${code} (HTTP ${status}):`, devDetail);
+  }
+  return res.status(status).json({ code, error: message });
+}
+
+function isDailyQuotaMessage(message) {
+  return (
+    typeof message === "string" &&
+    /neuron|daily|allocation|quota|paid plan/i.test(message)
+  );
+}
+
 module.exports = async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
 
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
-    return res.status(405).json({ error: "Method not allowed. Use POST." });
+    return sendUserError(
+      res,
+      405,
+      "METHOD_NOT_ALLOWED",
+      "This request method is not supported.",
+    );
   }
 
   const apiToken = stripQuotes(
@@ -228,10 +247,13 @@ module.exports = async function handler(req, res) {
     apiToken === "paste_your_cloudflare_api_token_here" ||
     apiToken === "paste_your_google_ai_studio_api_key_here"
   ) {
-    return res.status(500).json({
-      error:
-        "CLOUDFLARE_API_TOKEN (or IMAGE_API_KEY) is not configured. Add it in .env.local or Vercel Environment Variables.",
-    });
+    return sendUserError(
+      res,
+      503,
+      "SERVICE_UNAVAILABLE",
+      "Image generation is temporarily unavailable. Please try again later.",
+      "CLOUDFLARE_API_TOKEN (or IMAGE_API_KEY) is not configured.",
+    );
   }
 
   if (
@@ -239,24 +261,35 @@ module.exports = async function handler(req, res) {
     accountId === "paste_your_cloudflare_account_id_here" ||
     !/^[a-f0-9]{32}$/i.test(accountId)
   ) {
-    return res.status(500).json({
-      error:
-        "CLOUDFLARE_ACCOUNT_ID is missing or invalid. Add your 32-character Cloudflare Account ID in .env.local or Vercel Environment Variables.",
-    });
+    return sendUserError(
+      res,
+      503,
+      "SERVICE_UNAVAILABLE",
+      "Image generation is temporarily unavailable. Please try again later.",
+      "CLOUDFLARE_ACCOUNT_ID is missing or invalid.",
+    );
   }
 
   const body = parseRequestBody(req);
   if (!body || typeof body.prompt !== "string") {
-    return res.status(400).json({ error: "Missing or invalid prompt." });
+    return sendUserError(
+      res,
+      400,
+      "INVALID_PROMPT",
+      "Please enter a prompt before generating.",
+    );
   }
 
   const prompt = body.prompt.trim();
   const promptLength = countCharacters(prompt);
 
   if (promptLength < MIN_PROMPT_LENGTH || promptLength > MAX_PROMPT_LENGTH) {
-    return res.status(400).json({
-      error: `Prompt must be between ${MIN_PROMPT_LENGTH} and ${MAX_PROMPT_LENGTH} characters.`,
-    });
+    return sendUserError(
+      res,
+      400,
+      "INVALID_PROMPT",
+      `Please enter between ${MIN_PROMPT_LENGTH} and ${MAX_PROMPT_LENGTH} characters.`,
+    );
   }
 
   const referenceId =
@@ -279,9 +312,12 @@ module.exports = async function handler(req, res) {
 
   const clientIp = getClientIp(req);
   if (isRateLimited(clientIp)) {
-    return res.status(429).json({
-      error: "Too many requests. Please wait a minute before trying again.",
-    });
+    return sendUserError(
+      res,
+      429,
+      "RATE_LIMITED",
+      "You're generating a little too fast. Please wait a minute and try again.",
+    );
   }
 
   const endpoint = `https://api.cloudflare.com/client/v4/accounts/${accountId}/ai/run/${modelConfig.model}`;
@@ -327,39 +363,61 @@ module.exports = async function handler(req, res) {
       const errorData = contentType.includes("application/json")
         ? await upstreamResponse.json().catch(() => null)
         : null;
+      const providerMsg = errorData?.errors?.[0]?.message || "";
 
-      if (upstreamResponse.status === 429) {
-        const providerMsg = errorData?.errors?.[0]?.message;
+      if (upstreamResponse.status === 429 || isDailyQuotaMessage(providerMsg)) {
         const retryAfter = upstreamResponse.headers.get("retry-after");
         if (retryAfter) {
           res.setHeader("Retry-After", retryAfter);
         }
-        return res.status(429).json({
-          error:
-            providerMsg ||
-            "Cloudflare Workers AI rate limit reached. Wait a moment and try again.",
-        });
+
+        if (isDailyQuotaMessage(providerMsg)) {
+          return sendUserError(
+            res,
+            429,
+            "DAILY_LIMIT_REACHED",
+            "Today's free demo generations are all used up. Please check back tomorrow.",
+            providerMsg || `Upstream ${upstreamResponse.status}`,
+          );
+        }
+
+        return sendUserError(
+          res,
+          429,
+          "RATE_LIMITED",
+          "The generator is busy right now. Please wait a moment and try again.",
+          providerMsg || "Upstream HTTP 429",
+        );
       }
 
       if (upstreamResponse.status === 401 || upstreamResponse.status === 403) {
-        return res.status(500).json({
-          error:
-            "Cloudflare rejected the API token or Account ID. Check CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID.",
-        });
+        return sendUserError(
+          res,
+          503,
+          "SERVICE_UNAVAILABLE",
+          "Image generation is temporarily unavailable. Please try again later.",
+          providerMsg ||
+            `Upstream rejected credentials (HTTP ${upstreamResponse.status})`,
+        );
       }
 
       if (upstreamResponse.status === 400) {
-        const providerMsg = errorData?.errors?.[0]?.message;
-        return res.status(400).json({
-          error:
-            providerMsg ||
-            "The prompt could not be processed. Try rephrasing it.",
-        });
+        return sendUserError(
+          res,
+          400,
+          "PROMPT_REJECTED",
+          "That prompt couldn't be generated. Try rephrasing your description and submitting again.",
+          providerMsg || "Upstream HTTP 400",
+        );
       }
 
-      return res.status(502).json({
-        error: "Cloudflare Workers AI returned an error. Try again shortly.",
-      });
+      return sendUserError(
+        res,
+        502,
+        "UPSTREAM_ERROR",
+        "We couldn't generate an image right now. Please try again in a moment.",
+        providerMsg || `Upstream HTTP ${upstreamResponse.status}`,
+      );
     }
 
     let imageUrl = "";
@@ -374,10 +432,13 @@ module.exports = async function handler(req, res) {
       const base64 = upstreamData?.result?.image;
 
       if (typeof base64 !== "string" || base64.length === 0) {
-        return res.status(502).json({
-          error:
-            "The model did not return an image for this prompt. Try describing the scene more clearly.",
-        });
+        return sendUserError(
+          res,
+          502,
+          "EMPTY_RESULT",
+          "No image was created for that prompt. Try describing the scene more clearly.",
+          "Upstream returned JSON without result.image",
+        );
       }
 
       imageUrl = base64.startsWith("data:image/")
@@ -402,14 +463,22 @@ module.exports = async function handler(req, res) {
     });
   } catch (error) {
     if (error && error.name === "AbortError") {
-      return res.status(504).json({
-        error: "Image generation timed out. Please try again.",
-      });
+      return sendUserError(
+        res,
+        504,
+        "TIMEOUT",
+        "Generation took longer than expected. Please try again.",
+        "Upstream request timed out",
+      );
     }
 
-    return res.status(502).json({
-      error: "Failed to reach Cloudflare Workers AI.",
-    });
+    return sendUserError(
+      res,
+      502,
+      "UPSTREAM_ERROR",
+      "We couldn't generate an image right now. Please try again in a moment.",
+      error instanceof Error ? error.message : String(error),
+    );
   } finally {
     clearTimeout(timeoutId);
   }

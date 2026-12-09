@@ -97,6 +97,56 @@
     return false;
   }
 
+  const USER_ERROR_MESSAGES = {
+    DAILY_LIMIT_REACHED:
+      "Today's free demo generations are all used up. Please check back tomorrow.",
+    RATE_LIMITED:
+      "You're generating a little too fast. Please wait a moment and try again.",
+    PROMPT_REJECTED:
+      "That prompt couldn't be generated. Try rephrasing your description and submitting again.",
+    INVALID_PROMPT: `Please enter between ${MIN_PROMPT_LENGTH} and ${MAX_PROMPT_LENGTH} characters.`,
+    EMPTY_RESULT:
+      "No image was created for that prompt. Try describing the scene more clearly.",
+    TIMEOUT: "Generation took longer than expected. Please try again.",
+    SERVICE_UNAVAILABLE:
+      "Image generation is temporarily unavailable. Please try again later.",
+    UPSTREAM_ERROR:
+      "We couldn't generate an image right now. Please try again in a moment.",
+  };
+
+  function toFriendlyGenerationError(error) {
+    if (error instanceof TypeError) {
+      return "Couldn't reach the generator. Check your internet connection and try again.";
+    }
+
+    const code = error && typeof error.code === "string" ? error.code : "";
+    if (code && USER_ERROR_MESSAGES[code]) {
+      return USER_ERROR_MESSAGES[code];
+    }
+
+    const rawMessage =
+      error && typeof error.message === "string" ? error.message : "";
+    if (/neuron|daily|allocation|quota|paid plan/i.test(rawMessage)) {
+      return USER_ERROR_MESSAGES.DAILY_LIMIT_REACHED;
+    }
+
+    const status = error && typeof error.status === "number" ? error.status : 0;
+    if (status === 429) {
+      return USER_ERROR_MESSAGES.RATE_LIMITED;
+    }
+    if (status === 400) {
+      return USER_ERROR_MESSAGES.PROMPT_REJECTED;
+    }
+    if (status === 504) {
+      return USER_ERROR_MESSAGES.TIMEOUT;
+    }
+    if (status >= 500) {
+      return USER_ERROR_MESSAGES.SERVICE_UNAVAILABLE;
+    }
+
+    return "Something went wrong while creating your image. Please try again.";
+  }
+
   function setError(message, markPromptInvalid = false) {
     const safeMessage = typeof message === "string" ? message : "";
     errorPrompt.textContent = safeMessage;
@@ -584,37 +634,30 @@
 
       if (!response.ok) {
         const errorPayload = await response.json().catch(() => null);
+        const serverCode =
+          errorPayload && typeof errorPayload.code === "string"
+            ? errorPayload.code.trim()
+            : "";
         const serverMessage =
           errorPayload && typeof errorPayload.error === "string"
             ? errorPayload.error.trim()
             : "";
 
-        if (serverMessage) {
-          throw new Error(serverMessage);
-        }
-
-        if (response.status === 429) {
-          throw new Error(
-            "Rate limit exceeded (HTTP 429). Please wait a moment and try again.",
-          );
-        }
-
-        if (response.status >= 500) {
-          throw new Error(
-            `Generation service is temporarily unavailable (HTTP ${response.status}). Please try again later.`,
-          );
-        }
-
-        throw new Error(
-          `Request was rejected by the server (HTTP ${response.status}). Please check your input.`,
+        const apiError = new Error(
+          serverMessage || `Request failed with status ${response.status}`,
         );
+        apiError.code = serverCode;
+        apiError.status = response.status;
+        throw apiError;
       }
 
       let payload;
       try {
         payload = await response.json();
       } catch {
-        throw new Error("Server returned an invalid JSON response.");
+        const parseError = new Error("Invalid JSON response from server.");
+        parseError.code = "UPSTREAM_ERROR";
+        throw parseError;
       }
 
       const imageUrl =
@@ -623,7 +666,11 @@
           : "";
 
       if (!isSafeImageSrc(imageUrl)) {
-        throw new Error("Server did not return a valid image.");
+        const imageError = new Error(
+          "Server response did not include a valid image.",
+        );
+        imageError.code = "EMPTY_RESULT";
+        throw imageError;
       }
 
       await Promise.all([
@@ -685,24 +732,20 @@
 
       if (error && error.name === "AbortError") {
         if (didTimeout) {
+          console.warn("[prompt-demo] Generation request timed out.");
           setError(
-            "Request timed out while waiting for the server. Please try again.",
+            "Generation took longer than expected. Please try again.",
             false,
           );
-          setStatus("Error: generation request timed out.");
+          setStatus("");
         }
         return;
       }
 
-      const isNetworkError = error instanceof TypeError;
-      const message = isNetworkError
-        ? "Cannot reach /api/generate. Check your network connection or backend proxy."
-        : error instanceof Error && error.message
-          ? error.message
-          : "An unexpected error occurred during generation.";
-
-      setError(message, false);
-      setStatus(`Generation error: ${message}`);
+      console.error("[prompt-demo] Generation failed:", error);
+      const friendlyMessage = toFriendlyGenerationError(error);
+      setError(friendlyMessage, false);
+      setStatus("");
     } finally {
       window.clearTimeout(timeoutId);
 

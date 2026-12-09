@@ -117,10 +117,13 @@ const server = http.createServer(async (req, res) => {
       req.body = rawBody || undefined;
       await generateHandler(req, res);
     } catch (error) {
+      console.error("[dev-server] Unhandled /api/generate error:", error);
       if (!res.writableEnded) {
-        res
-          .status(500)
-          .json({ error: error.message || "Internal server error." });
+        res.status(500).json({
+          code: "UPSTREAM_ERROR",
+          error:
+            "We couldn't generate an image right now. Please try again in a moment.",
+        });
       }
     }
     return;
